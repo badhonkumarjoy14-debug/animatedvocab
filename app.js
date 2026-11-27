@@ -1182,12 +1182,25 @@ function shuffleDeck() {
 }
 // ----------------------------
 
+let mcqQuestions = [];
+let quizSubmitted = false;
+
+function shuffleArray(items) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
 function init() {
   const select = document.getElementById("setSelect");
-  Object.keys(allLessons).forEach(l => {
-    const opt = document.createElement("option");
-    opt.value = l; opt.textContent = l;
-    select.appendChild(opt);
+  Object.keys(allLessons).forEach(lesson => {
+    const option = document.createElement("option");
+    option.value = lesson;
+    option.textContent = lesson;
+    select.appendChild(option);
   });
   select.value = "n5 kanjis";
   loadDeck();
@@ -1195,28 +1208,24 @@ function init() {
 
 function setMode(newMode) {
   mode = newMode;
-  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(`btn-${mode}`).classList.add('active');
+  document.querySelectorAll(".mode-btn").forEach(button => button.classList.remove("active"));
+  document.getElementById(`btn-${mode}`).classList.add("active");
   resetCard();
 }
 
 function loadDeck() {
-  // Copy the lesson array so we don't permanently mess up the original order
   currentDeck = [...allLessons[document.getElementById("setSelect").value]];
-  
-  // Automatically shuffle when a new lesson is selected
-  shuffleDeck(); 
-  
+  shuffleDeck();
   index = 0;
   resetCard();
+  renderPageStudy();
+  generateQuiz();
 }
 
 function updateProgress() {
   const total = currentDeck.length;
-  const current = index + 1;
-
-  const percentage = Math.round((current / total) * 100);
-  
+  const current = total ? index + 1 : 0;
+  const percentage = total ? Math.round((current / total) * 100) : 0;
   document.getElementById("progressText").textContent = `Word ${current} of ${total} (${percentage}%)`;
   document.getElementById("progressBar").style.width = `${percentage}%`;
 }
@@ -1227,31 +1236,33 @@ function resetCard() {
     document.getElementById(id).classList.remove("visible");
     document.getElementById(id).classList.add("hidden");
   });
-  
+
   const card = currentDeck[index];
   const main = document.getElementById("displayMain");
   const sub = document.getElementById("displaySub");
   const mean = document.getElementById("displayMeaning");
   const rom = document.getElementById("displayRomaji");
+  if (!card) {
+    main.textContent = "";
+    updateProgress();
+    return;
+  }
 
-  // Logic to handle empty decks or errors
-  if(!card) return;
-
-  if (mode === 'K2M') {
+  if (mode === "K2M") {
     main.textContent = card.kanji;
     sub.textContent = card.word;
     mean.textContent = card.meaning;
-    rom.textContent = card.romaji;
-  } else if (mode === 'S2MK') {
+    rom.textContent = card.romaji || "";
+  } else if (mode === "S2MK") {
     main.textContent = card.word;
     sub.textContent = card.kanji;
     mean.textContent = card.meaning;
-    rom.textContent = card.romaji;
+    rom.textContent = card.romaji || "";
   } else {
     main.textContent = card.meaning;
     sub.textContent = card.kanji;
     mean.textContent = card.word;
-    rom.textContent = card.romaji;
+    rom.textContent = card.romaji || "";
   }
   updateProgress();
 }
@@ -1264,11 +1275,320 @@ function reveal() {
 }
 
 function changeCard(step) {
+  if (!currentDeck.length) return;
   index = (index + step + currentDeck.length) % currentDeck.length;
   resetCard();
 }
 
-// ... (Rest of your Stroke/Animation functions remain the same)
+function setView(viewId) {
+  document.querySelectorAll(".tool-view").forEach(view => {
+    view.classList.toggle("active", view.id === viewId);
+  });
+  document.querySelectorAll(".feature-btn").forEach(button => {
+    const isActive = button.dataset.view === viewId;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-current", isActive ? "page" : "false");
+  });
+}
+
+function getQuestionParts(card, direction) {
+  const reading = card.word || card.reading || "";
+  const parts = {
+    K2R: [card.kanji, reading],
+    R2K: [reading, card.kanji],
+    K2M: [card.kanji, card.meaning],
+    M2K: [card.meaning, card.kanji]
+  };
+  return parts[direction] || parts.K2M;
+}
+
+function renderPageStudy() {
+  const direction = document.getElementById("pageStudyDirection").value;
+  const pageStudyDeck = shuffleArray(allLessons[document.getElementById("setSelect").value] || []);
+  const grid = document.getElementById("pageStudyGrid");
+  grid.replaceChildren();
+
+  pageStudyDeck.forEach((card, indexInPage) => {
+    const [prompt, answer] = getQuestionParts(card, direction);
+    const article = document.createElement("article");
+    article.className = "study-card";
+    const promptText = document.createElement("div");
+    promptText.className = "study-prompt";
+    promptText.textContent = prompt;
+    const answerText = document.createElement("p");
+    answerText.className = "study-answer is-hidden";
+    answerText.textContent = answer;
+    answerText.id = `study-answer-${indexInPage}`;
+    const revealButton = document.createElement("button");
+    revealButton.type = "button";
+    revealButton.className = "action-button";
+    revealButton.textContent = "Show answer";
+    revealButton.setAttribute("aria-controls", answerText.id);
+    revealButton.setAttribute("aria-expanded", "false");
+    revealButton.addEventListener("click", () => {
+      const isHidden = answerText.classList.toggle("is-hidden");
+      revealButton.textContent = isHidden ? "Show answer" : "Hide answer";
+      revealButton.setAttribute("aria-expanded", String(!isHidden));
+    });
+    article.append(promptText, answerText, revealButton);
+    grid.appendChild(article);
+  });
+}
+
+function generateQuiz() {
+  const deck = allLessons[document.getElementById("setSelect").value] || [];
+  const direction = document.getElementById("mcqDirection").value;
+  const answers = [...new Set(deck.map(card => getQuestionParts(card, direction)[1]).filter(Boolean))];
+  mcqQuestions = shuffleArray(deck).map(card => {
+    const [prompt, answer] = getQuestionParts(card, direction);
+    const distractors = shuffleArray(answers.filter(option => option !== answer)).slice(0, 3);
+    return { prompt, answer, options: shuffleArray([answer, ...distractors]) };
+  });
+  quizSubmitted = false;
+
+  const questions = document.getElementById("mcqQuestions");
+  questions.replaceChildren();
+  document.getElementById("mcqResult").textContent = "";
+  mcqQuestions.forEach((question, questionIndex) => {
+    const article = document.createElement("article");
+    article.className = "mcq-question";
+    article.dataset.questionIndex = String(questionIndex);
+    const heading = document.createElement("h3");
+    heading.textContent = `${questionIndex + 1}. ${question.prompt}`;
+    const options = document.createElement("div");
+    options.className = "mcq-options";
+    question.options.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      label.className = "mcq-option";
+      label.dataset.option = option;
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `question-${questionIndex}`;
+      input.value = String(optionIndex);
+      const text = document.createElement("span");
+      text.textContent = option;
+      label.append(input, text);
+      options.appendChild(label);
+    });
+    article.append(heading, options);
+    questions.appendChild(article);
+  });
+}
+
+function submitQuiz(event) {
+  event.preventDefault();
+  if (quizSubmitted) return;
+
+  let correctCount = 0;
+  document.querySelectorAll(".mcq-question").forEach((article, questionIndex) => {
+    const question = mcqQuestions[questionIndex];
+    const selected = article.querySelector("input:checked");
+    const selectedOption = selected ? question.options[Number(selected.value)] : null;
+    const isCorrect = selectedOption === question.answer;
+    if (isCorrect) correctCount++;
+    article.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+
+    article.querySelectorAll(".mcq-option").forEach(label => {
+      if (label.dataset.option === question.answer) label.classList.add("is-correct");
+      if (selectedOption !== question.answer && label.dataset.option === selectedOption) {
+        label.classList.add("is-wrong");
+      }
+      label.querySelector("input").disabled = true;
+    });
+  });
+  quizSubmitted = true;
+  document.getElementById("mcqResult").textContent = `You got ${correctCount} of ${mcqQuestions.length} correct.`;
+}
+
+function searchVocabulary(query) {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  if (!normalizedQuery) return [];
+  const matches = [];
+  Object.entries(allLessons).forEach(([lesson, cards]) => {
+    cards.forEach(card => {
+      const fields = [card.kanji, card.word, card.reading, card.romaji, card.meaning, card.sentence];
+      if (fields.some(value => value && value.toLocaleLowerCase().includes(normalizedQuery))) {
+        matches.push({ ...card, lesson });
+      }
+    });
+  });
+  return matches;
+}
+
+function renderSearchResults(query) {
+  const results = document.getElementById("searchResults");
+  const status = document.getElementById("searchStatus");
+  results.replaceChildren();
+  const matches = searchVocabulary(query);
+  if (!matches.length) {
+    status.textContent = "No matching vocabulary found.";
+    return;
+  }
+
+  const visibleMatches = matches.slice(0, 50);
+  status.textContent = matches.length > visibleMatches.length
+    ? `Showing ${visibleMatches.length} of ${matches.length} matches.`
+    : `${matches.length} match${matches.length === 1 ? "" : "es"} found.`;
+
+  visibleMatches.forEach(card => {
+    const article = document.createElement("article");
+    article.className = "search-result";
+    const heading = document.createElement("h3");
+    heading.append(document.createTextNode(card.kanji || card.word || ""));
+    const reading = document.createElement("span");
+    reading.textContent = card.word || card.reading || "";
+    heading.appendChild(reading);
+    const meaning = document.createElement("p");
+    meaning.textContent = `Meaning: ${card.meaning || "Not available"}`;
+    const lesson = document.createElement("p");
+    lesson.textContent = `Page: ${card.lesson}`;
+    article.append(heading, meaning, lesson);
+    if (card.sentence) {
+      const sentence = document.createElement("p");
+      sentence.textContent = `Example: ${card.sentence}`;
+      article.appendChild(sentence);
+    }
+
+    const strokeButton = document.createElement("button");
+    strokeButton.type = "button";
+    strokeButton.className = "action-button";
+    strokeButton.textContent = "Show strokes";
+    const strokeSection = document.createElement("div");
+    strokeSection.className = "stroke-section";
+    strokeButton.addEventListener("click", async () => {
+      const isOpen = strokeSection.style.display === "block";
+      strokeSection.style.display = isOpen ? "none" : "block";
+      strokeButton.textContent = isOpen ? "Show strokes" : "Hide strokes";
+      if (!isOpen && !strokeSection.dataset.loaded) {
+        strokeSection.dataset.loaded = "true";
+        await renderStrokeRows(card, strokeSection);
+      }
+    });
+    article.append(strokeButton, strokeSection);
+    results.appendChild(article);
+  });
+}
+
+function toggleStrokes() {
+  const section = document.getElementById("strokeSection");
+  const isOpen = section.style.display === "block";
+  section.style.display = isOpen ? "none" : "block";
+  if (!isOpen) {
+    reveal();
+    renderStrokes();
+  }
+}
+
+async function renderStrokes() {
+  const section = document.getElementById("strokeSection");
+  section.replaceChildren();
+  const heading = document.createElement("div");
+  heading.className = "stroke-heading";
+  const title = document.createElement("h2");
+  title.textContent = "Stroke order guide";
+  const description = document.createElement("p");
+  description.textContent = "Start with the complete character, then follow each numbered step.";
+  heading.append(title, description);
+  section.appendChild(heading);
+  await renderStrokeRows(currentDeck[index], section);
+}
+
+async function renderStrokeRows(card, section) {
+  const kanjis = [...new Set((card.kanji || "").split("").filter(character => /[一-龯]/.test(character)))];
+  if (!kanjis.length) {
+    const message = document.createElement("p");
+    message.textContent = "No kanji characters are available for stroke practice.";
+    section.appendChild(message);
+    return;
+  }
+
+  for (const [characterIndex, character] of kanjis.entries()) {
+    const codePoint = character.codePointAt(0);
+    const hex = codePoint.toString(16).padStart(5, "0");
+    const row = document.createElement("div");
+    row.className = "kanji-row";
+    const info = document.createElement("div");
+    info.className = "kanji-info";
+    const kanjiCharacter = document.createElement("span");
+    kanjiCharacter.className = "kanji-character";
+    kanjiCharacter.textContent = character;
+    const reading = document.createElement("span");
+    reading.className = "kanji-reading";
+    const cardReading = Array.isArray(card.readings) ? card.readings[characterIndex] : card.reading;
+    reading.textContent = cardReading && cardReading !== "0" ? cardReading : card.word || "";
+    const animateButton = document.createElement("button");
+    animateButton.type = "button";
+    animateButton.className = "btn-animate";
+    animateButton.textContent = "Loading strokes…";
+    animateButton.disabled = true;
+    const area = document.createElement("div");
+    area.className = "writing-area";
+    info.append(kanjiCharacter, reading, animateButton);
+    row.append(info, area);
+    section.appendChild(row);
+
+    try {
+      const response = await fetch(`https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/${hex}.svg`);
+      if (!response.ok) throw new Error(`Stroke data request failed (${response.status}).`);
+      const svgText = await response.text();
+      const svgDocument = new DOMParser().parseFromString(svgText, "image/svg+xml");
+      if (svgDocument.querySelector("parsererror")) throw new Error("Stroke data could not be parsed.");
+      const sourceSvg = svgDocument.documentElement;
+      sourceSvg.querySelectorAll("script, foreignObject").forEach(element => element.remove());
+      sourceSvg.querySelectorAll("*").forEach(element => {
+        [...element.attributes].forEach(attribute => {
+          if (/^on/i.test(attribute.name) || /^(href|xlink:href)$/i.test(attribute.name)) {
+            element.removeAttribute(attribute.name);
+          }
+        });
+      });
+      const paths = sourceSvg.querySelectorAll("path");
+      if (!paths.length) throw new Error("No stroke paths were found.");
+
+      const animatedBox = document.createElement("div");
+      animatedBox.className = "stroke-box current-character";
+      animatedBox.dataset.step = "Full character";
+      animatedBox.appendChild(sourceSvg.cloneNode(true));
+      area.appendChild(animatedBox);
+      animateButton.textContent = "Play stroke animation";
+      animateButton.disabled = false;
+      animateButton.addEventListener("click", () => playAnimation(animatedBox));
+
+      for (let step = 1; step <= paths.length; step++) {
+        const stepBox = document.createElement("div");
+        stepBox.className = "stroke-box";
+        stepBox.dataset.step = `Step ${step}`;
+        const stepSvg = sourceSvg.cloneNode(true);
+        stepSvg.querySelectorAll("path").forEach((path, pathIndex) => {
+          if (pathIndex < step) path.style.stroke = pathIndex === step - 1 ? "#d95d54" : "#344054";
+          else path.style.display = "none";
+        });
+        stepBox.appendChild(stepSvg);
+        area.appendChild(stepBox);
+      }
+    } catch (error) {
+      animateButton.textContent = "Stroke guide unavailable";
+      const message = document.createElement("p");
+      message.textContent = `Stroke guide unavailable for ${character}: ${error.message}`;
+      row.appendChild(message);
+    }
+  }
+}
+
+function playAnimation(box) {
+  const paths = box.querySelectorAll("path");
+  const strokeDuration = 1.1;
+  const strokeInterval = 1.25;
+  paths.forEach((path, pathIndex) => {
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = String(length);
+    path.style.strokeDashoffset = String(length);
+    path.style.animation = "none";
+    void path.offsetWidth;
+    path.style.animation = `writePath ${strokeDuration}s cubic-bezier(0.45, 0, 0.2, 1) forwards`;
+    path.style.animationDelay = `${pathIndex * strokeInterval}s`;
+  });
+}
 
 document.getElementById("setSelect").addEventListener("change", loadDeck);
 document.getElementById("btn-K2M").addEventListener("click", () => setMode("K2M"));
@@ -1278,96 +1598,16 @@ document.getElementById("revealBtn").addEventListener("click", reveal);
 document.getElementById("strokesBtn").addEventListener("click", toggleStrokes);
 document.getElementById("previousBtn").addEventListener("click", () => changeCard(-1));
 document.getElementById("nextBtn").addEventListener("click", () => changeCard(1));
-init();
-
-function toggleStrokes() {
-  const section = document.getElementById("strokeSection");
-  if (section.style.display === "block") {
-    section.style.display = "none";
-  } else {
-    reveal();
-    section.style.display = "block";
-    renderStrokes();
-  }
-}
-
-async function renderStrokes() {
-  const section = document.getElementById("strokeSection");
-  const card = currentDeck[index];
-  const kanjis = card.kanji.split('').filter(c => /[一-龯]/.test(c));
-  section.innerHTML = `
-    <div class="stroke-heading">
-      <h2>Stroke order guide</h2>
-      <p>Start with the complete character, then follow each numbered step.</p>
-    </div>
-  `;
-
-  for (let i = 0; i < kanjis.length; i++) {
-    const char = kanjis[i];
-    const reading = card.readings ? card.readings[i] : "";
-    const hex = char.charCodeAt(0).toString(16).padStart(5, '0');
-    
-    const row = document.createElement("div");
-    row.className = "kanji-row";
-    row.innerHTML = `
-      <div class="kanji-info">
-        <span class="kanji-character">${char}</span>
-        <span class="kanji-reading">${reading}</span>
-        <button class="btn-animate">Play stroke animation</button>
-      </div>
-      <div class="writing-area" id="area-${hex}"></div>
-    `;
-    row.querySelector(".btn-animate").addEventListener("click", () => playAnimation(hex));
-    section.appendChild(row);
-
-    try {
-      const resp = await fetch(`https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/${hex}.svg`);
-      const svgText = await resp.text();
-      const area = document.getElementById(`area-${hex}`);
-      const parser = new DOMParser();
-      const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
-      const paths = svgDoc.querySelectorAll('path');
-
-      const animBox = document.createElement("div");
-      animBox.className = "stroke-box current-character";
-      animBox.id = `anim-box-${hex}`;
-      animBox.dataset.step = "Full character";
-      animBox.innerHTML = svgText;
-      area.appendChild(animBox);
-
-      for (let j = 1; j <= paths.length; j++) {
-        const box = document.createElement("div");
-        box.className = "stroke-box";
-        box.dataset.step = `Step ${j}`;
-        const clone = svgDoc.documentElement.cloneNode(true);
-        const cPaths = clone.querySelectorAll('path');
-        cPaths.forEach((p, pIdx) => {
-          if (pIdx < j) p.style.stroke = (pIdx === j - 1) ? "#d95d54" : "#344054";
-          else p.style.display = "none";
-        });
-        box.appendChild(clone);
-        area.appendChild(box);
-      }
-    } catch (e) { console.error(e); }
-  }
-}
-
-function playAnimation(hex) {
-  const box = document.getElementById(`anim-box-${hex}`);
-  const paths = box.querySelectorAll('path');
-  const strokeDuration = 1.1;
-  const strokeInterval = 1.25;
-
-  paths.forEach((path, i) => {
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
-    path.style.animation = "none";
-    void path.offsetWidth;
-    path.style.animation = `writePath ${strokeDuration}s cubic-bezier(0.45, 0, 0.2, 1) forwards`;
-    path.style.animationDelay = `${i * strokeInterval}s`;
-  });
-}
-
-document.getElementById("setSelect").onchange = loadDeck;
+document.querySelectorAll(".feature-btn").forEach(button => {
+  button.addEventListener("click", () => setView(button.dataset.view));
+});
+document.getElementById("pageStudyDirection").addEventListener("change", renderPageStudy);
+document.getElementById("shufflePageBtn").addEventListener("click", renderPageStudy);
+document.getElementById("mcqDirection").addEventListener("change", generateQuiz);
+document.getElementById("newQuizBtn").addEventListener("click", generateQuiz);
+document.getElementById("mcqForm").addEventListener("submit", submitQuiz);
+document.getElementById("kanjiSearchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  renderSearchResults(document.getElementById("kanjiSearchInput").value);
+});
 init();

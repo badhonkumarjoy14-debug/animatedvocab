@@ -30,21 +30,94 @@
     </div>
   </header>
 
-  <div class="flashcard">
-    <div id="displayMain" class="main-text"></div>
-    <div id="displaySub" class="sub-text hidden"></div>
-    <div id="displayMeaning" class="meaning-text hidden"></div>
-    <div id="displayRomaji" class="romaji-text hidden"></div>
-  </div>
+  <nav class="feature-nav" aria-label="Study tools">
+    <button class="feature-btn active" type="button" data-view="flashcardView">Flashcards</button>
+    <button class="feature-btn" type="button" data-view="pageStudyView">Page Study</button>
+    <button class="feature-btn" type="button" data-view="mcqView">MCQ</button>
+    <button class="feature-btn" type="button" data-view="searchView">Kanji Search</button>
+  </nav>
 
-  <div class="controls-grid">
-    <button class="btn-reveal" id="revealBtn">REVEAL ANSWER</button>
-    <button class="btn-stroke" id="strokesBtn">PRACTICE STROKE ORDER</button>
-    <button class="btn-nav" id="previousBtn">PREVIOUS</button>
-    <button class="btn-nav" id="nextBtn">NEXT</button>
-  </div>
+  <main>
+    <section class="tool-view active" id="flashcardView">
+      <div class="flashcard">
+        <div id="displayMain" class="main-text"></div>
+        <div id="displaySub" class="sub-text hidden"></div>
+        <div id="displayMeaning" class="meaning-text hidden"></div>
+        <div id="displayRomaji" class="romaji-text hidden"></div>
+      </div>
 
-  <div id="strokeSection" class="stroke-section"></div>
+      <div class="controls-grid">
+        <button class="btn-reveal" id="revealBtn">REVEAL ANSWER</button>
+        <button class="btn-stroke" id="strokesBtn">PRACTICE STROKE ORDER</button>
+        <button class="btn-nav" id="previousBtn">PREVIOUS</button>
+        <button class="btn-nav" id="nextBtn">NEXT</button>
+      </div>
+
+      <div id="strokeSection" class="stroke-section"></div>
+    </section>
+
+    <section class="tool-view" id="pageStudyView">
+      <div class="tool-heading">
+        <div>
+          <h2>Study the whole page</h2>
+          <p>Choose what to practise. Each answer has its own reveal button.</p>
+        </div>
+        <div class="tool-actions">
+          <label for="pageStudyDirection">Study direction</label>
+          <select id="pageStudyDirection">
+            <option value="K2R">Kanji → Hiragana</option>
+            <option value="R2K">Hiragana → Kanji</option>
+            <option value="K2M">Kanji → Meaning</option>
+            <option value="M2K">Meaning → Kanji</option>
+          </select>
+          <button type="button" class="action-button" id="shufflePageBtn">Shuffle page</button>
+        </div>
+      </div>
+      <div id="pageStudyGrid" class="page-study-grid"></div>
+    </section>
+
+    <section class="tool-view" id="mcqView">
+      <div class="tool-heading">
+        <div>
+          <h2>Multiple-choice quiz</h2>
+          <p>Questions and shuffled answer choices are generated from the selected page.</p>
+        </div>
+        <div class="tool-actions">
+          <label for="mcqDirection">Question type</label>
+          <select id="mcqDirection">
+            <option value="K2M">Kanji → Meaning</option>
+            <option value="K2R">Kanji → Hiragana</option>
+            <option value="R2K">Hiragana → Kanji</option>
+            <option value="M2K">Meaning → Kanji</option>
+          </select>
+          <button type="button" class="action-button" id="newQuizBtn">New quiz</button>
+        </div>
+      </div>
+      <form id="mcqForm">
+        <div id="mcqQuestions" class="mcq-questions"></div>
+        <div class="quiz-submit-row">
+          <button type="submit" class="action-button primary-action">Submit answers</button>
+          <p id="mcqResult" class="quiz-result" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="tool-view" id="searchView">
+      <div class="tool-heading">
+        <div>
+          <h2>Kanji search</h2>
+          <p>Search the vocabulary pages by kanji, hiragana, romaji, or meaning.</p>
+        </div>
+      </div>
+      <form id="kanjiSearchForm" class="search-form">
+        <label class="sr-only" for="kanjiSearchInput">Search vocabulary</label>
+        <input id="kanjiSearchInput" type="search" placeholder="Search a kanji or word…" autocomplete="off">
+        <button type="submit" class="action-button primary-action">Search</button>
+      </form>
+      <p id="searchStatus" class="search-status" aria-live="polite"></p>
+      <div id="searchResults" class="search-results"></div>
+    </section>
+  </main>
 </div>
 
 <script src="app.js"></script>
