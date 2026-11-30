@@ -160,7 +160,8 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--info); out
 .study-card, .mcq-question, .search-result { padding: 17px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 3px 12px rgba(31, 48, 77, 0.04); }
 .study-prompt { min-height: 60px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 28px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
 .study-answer { min-height: 42px; margin: 0 0 10px; color: var(--accent); font-size: 19px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
-.study-answer.is-hidden { visibility: hidden; }
+.study-answer-panel.is-hidden { visibility: hidden; }
+.study-detail { margin: 6px 0; color: var(--muted); font-size: 15px; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
 .study-card .action-button { width: 100%; }
 .mcq-questions { display: grid; gap: 12px; }
 .mcq-question h3 { margin: 0 0 12px; font-size: 19px; }

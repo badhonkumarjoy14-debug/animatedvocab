@@ -1694,7 +1694,7 @@ function setView(viewId) {
 function getQuestionParts(card, direction) {
   const reading = card.word || card.reading || "";
   const parts = {
-    K2R: [card.kanji, reading],
+    K2R: [card.kanji, reading, card.meaning],
     R2K: [reading, card.kanji],
     K2M: [card.kanji, card.meaning],
     M2K: [card.meaning, card.kanji]
@@ -1716,21 +1716,31 @@ function renderPageStudy() {
     promptText.className = "study-prompt";
     promptText.textContent = prompt;
     const answerText = document.createElement("p");
-    answerText.className = "study-answer is-hidden";
+    answerText.className = "study-answer";
     answerText.textContent = answer;
     answerText.id = `study-answer-${indexInPage}`;
+    const readingText = document.createElement("p");
+    readingText.className = "study-detail";
+    readingText.textContent = `Reading: ${card.reading || card.word || ""}`;
+    const meaningText = document.createElement("p");
+    meaningText.className = "study-detail";
+    meaningText.textContent = `Meaning: ${card.meaning || "Not available"}`;
+    const answerPanel = document.createElement("div");
+    answerPanel.className = "study-answer-panel is-hidden";
+    answerPanel.id = `study-answer-panel-${indexInPage}`;
+    answerPanel.append(answerText, readingText, meaningText);
     const revealButton = document.createElement("button");
     revealButton.type = "button";
     revealButton.className = "action-button";
     revealButton.textContent = "Show answer";
-    revealButton.setAttribute("aria-controls", answerText.id);
+    revealButton.setAttribute("aria-controls", answerPanel.id);
     revealButton.setAttribute("aria-expanded", "false");
     revealButton.addEventListener("click", () => {
-      const isHidden = answerText.classList.toggle("is-hidden");
+      const isHidden = answerPanel.classList.toggle("is-hidden");
       revealButton.textContent = isHidden ? "Show answer" : "Hide answer";
       revealButton.setAttribute("aria-expanded", String(!isHidden));
     });
-    article.append(promptText, answerText, revealButton);
+    article.append(promptText, answerPanel, revealButton);
     grid.appendChild(article);
   });
 }
