@@ -29,6 +29,7 @@
     <button class="feature-btn active" type="button" data-view="searchView" aria-current="page">Kanji Search</button>
     <button class="feature-btn" type="button" data-view="flashcardView" aria-current="false">Flashcards</button>
     <button class="feature-btn" type="button" data-view="pageStudyView" aria-current="false">Page Study</button>
+    <button class="feature-btn" type="button" data-view="customPracticeView" aria-current="false">Custom Practice</button>
     <button class="feature-btn" type="button" data-view="mcqView" aria-current="false">MCQ</button>
   </nav>
 
@@ -36,14 +37,14 @@
     <section class="tool-view active" id="searchView">
       <div class="tool-heading">
         <div>
-          <span class="search-eyebrow">KANJI STORY INDEX</span>
-          <h2>Kanji search</h2>
-          <p>Search vocabulary and the 2,042-kanji RTK stories by kanji, keyword, reading, or meaning.</p>
+          <span class="search-eyebrow">KANJI · STORY · VOCABULARY</span>
+          <h2>Find your kanji.</h2>
+          <p>Search a character, reading, or meaning. Explore its story and the words it unlocks.</p>
         </div>
       </div>
       <form id="kanjiSearchForm" class="search-form">
         <label class="sr-only" for="kanjiSearchInput">Search vocabulary</label>
-        <input id="kanjiSearchInput" type="search" placeholder="Search a kanji or word…" autocomplete="off">
+        <input id="kanjiSearchInput" type="search" placeholder="Try a kanji, reading, or meaning" autocomplete="off">
         <button type="submit" class="action-button primary-action">Search</button>
       </form>
       <p id="searchStatus" class="search-status" aria-live="polite"></p>
@@ -62,6 +63,7 @@
           <select id="setSelect"></select>
         </div>
       </div>
+      <p id="customPracticeScope" class="custom-practice-scope" aria-live="polite"></p>
       <span class="progress-info" id="progressText">Word 0 of 0 (0%)</span>
       <div class="progress-container">
         <div id="progressBar"></div>
@@ -117,6 +119,37 @@
         </div>
         <div id="confidenceListContent" class="confidence-list-content"></div>
       </dialog>
+    </section>
+
+    <section class="tool-view" id="customPracticeView">
+      <div class="tool-heading">
+        <div>
+          <span class="search-eyebrow">YOUR FOCUSED SESSION</span>
+          <h2>Custom practice</h2>
+          <p>Choose the kanji you want to practice, then build a flashcard session from words containing them.</p>
+        </div>
+        <div class="tool-actions">
+          <label for="customSetSelect">Study page</label>
+          <select id="customSetSelect"></select>
+        </div>
+      </div>
+      <section class="custom-practice-panel" aria-labelledby="customPracticeHeading">
+        <div>
+          <h3 id="customPracticeHeading">Select kanji to practice</h3>
+          <p id="customPracticeSummary" class="custom-practice-summary"></p>
+          <div class="custom-kanji-actions">
+            <button type="button" class="action-button" id="selectAllCustomKanjiBtn">Select all</button>
+            <button type="button" class="action-button" id="clearCustomKanjiBtn">Clear selection</button>
+          </div>
+          <ul id="customKanjiList" class="custom-kanji-list"></ul>
+        </div>
+        <div class="custom-practice-controls">
+          <label for="customWordCount">Words to practice</label>
+          <input id="customWordCount" type="number" min="1" value="10">
+          <p>The count updates to include all matching words when you change your kanji selection. You can lower it to practice fewer.</p>
+          <button type="button" class="action-button primary-action" id="startCustomPracticeBtn">Start custom flashcards</button>
+        </div>
+      </section>
     </section>
 
     <section class="tool-view" id="pageStudyView">

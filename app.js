@@ -3250,31 +3250,21 @@ const allLessons = {
 let currentDeck = [];
 let index = 0;
 let mode = 'K2M'; 
-const studySetSelectIds = ["setSelect", "pageStudySetSelect", "mcqSetSelect"];
+const studySetSelectIds = ["setSelect", "pageStudySetSelect", "mcqSetSelect", "customSetSelect"];
 const viewRoutes = {
   searchView: "search",
   flashcardView: "flashcards",
   pageStudyView: "page-study",
-  mcqView: "mcq"
+  mcqView: "mcq",
+  customPracticeView: "custom-practice"
 };
 const viewTitles = {
   searchView: "Kanji Search",
   flashcardView: "Flashcards",
   pageStudyView: "Page Study",
-  mcqView: "MCQ"
+  mcqView: "MCQ",
+  customPracticeView: "Custom Practice"
 };
-
-// --- NEW SHUFFLE FUNCTION ---
-function shuffleDeck() {
-  // Fisher-Yates Shuffle Algorithm
-  for (let i = currentDeck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [currentDeck[i], currentDeck[j]] = [currentDeck[j], currentDeck[i]];
-  }
-  index = 0; // Reset to start of the newly shuffled deck
-  resetCard();
-}
-// ----------------------------
 
 let mcqQuestions = [];
 let quizSubmitted = false;
@@ -3282,9 +3272,9 @@ let rtkKanjiEntries = [];
 let rtkDataLoadPromise = null;
 const confidenceStorageKey = "japaneseStudySensei:flashcardConfidence:v1";
 let confidenceRatings = new Map();
-let reviewSeenCounts = new Map();
-let seenReviewIds = new Set();
-let nextReviewId = 0;
+let customPracticeCards = null;
+let selectedCustomKanji = new Set();
+let roundNotice = "";
 
 function shuffleArray(items) {
   const shuffled = [...items];
@@ -3357,50 +3347,49 @@ function setMode(newMode) {
 }
 
 function loadDeck() {
-  currentDeck = [...allLessons[document.getElementById("setSelect").value]];
-  reviewSeenCounts = new Map();
-  seenReviewIds = new Set();
-  nextReviewId = 0;
-  shuffleDeck();
-  appendStoredReviewQueue();
+  const selectedSet = document.getElementById("setSelect").value;
+  const cards = customPracticeCards || allLessons[selectedSet] || [];
+  currentDeck = buildReviewDeck(cards, selectedSet);
   index = 0;
+  roundNotice = "";
   resetCard();
   renderPageStudy();
+  renderCustomPracticePage();
   generateQuiz();
 }
 
-function appendStoredReviewQueue() {
-  const baseDeck = [...currentDeck];
+function buildReviewDeck(cards, selectedSet) {
+  const baseDeck = shuffleArray(cards);
+  const roundDeck = [...baseDeck];
   const seenKeys = new Set();
   let insertedCopies = 0;
   baseDeck.forEach((card, baseIndex) => {
-    const confidenceKey = getConfidenceKey(card);
+    const confidenceKey = getConfidenceKey(card, selectedSet);
     if (seenKeys.has(confidenceKey)) return;
     seenKeys.add(confidenceKey);
     const rating = confidenceRatings.get(confidenceKey);
     const repeatCount = rating === "hard" ? 3 : rating === "shaky" ? 1 : 0;
     for (let repeatIndex = 0; repeatIndex < repeatCount; repeatIndex++) {
       const reviewCopy = {
-        ...card,
-        _confidenceReview: true,
-        _confidenceKey: confidenceKey,
-        _reviewId: ++nextReviewId
+        ...card
       };
       const insertionIndex = Math.min(
-        currentDeck.length,
+        roundDeck.length,
         baseIndex + insertedCopies + 3 + repeatIndex * 2
       );
-      currentDeck.splice(insertionIndex, 0, reviewCopy);
+      roundDeck.splice(insertionIndex, 0, reviewCopy);
       insertedCopies++;
     }
   });
+  return roundDeck;
 }
 
 function updateProgress() {
   const total = currentDeck.length;
   const current = total ? index + 1 : 0;
   const percentage = total ? Math.round((current / total) * 100) : 0;
-  document.getElementById("progressText").textContent = `Word ${current} of ${total} (${percentage}%)`;
+  const notice = roundNotice ? ` · ${roundNotice}` : "";
+  document.getElementById("progressText").textContent = `Word ${current} of ${total} (${percentage}%)${notice}`;
   document.getElementById("progressBar").style.width = `${percentage}%`;
 }
 
@@ -3430,11 +3419,6 @@ function resetCard() {
     ? `Last rated ${rating.charAt(0).toUpperCase()}${rating.slice(1)}`
     : "";
   confidenceStatus.dataset.rating = rating || "";
-  if (card._confidenceReview && !seenReviewIds.has(card._reviewId)) {
-    seenReviewIds.add(card._reviewId);
-    reviewSeenCounts.set(confidenceKey, (reviewSeenCounts.get(confidenceKey) || 0) + 1);
-  }
-
   if (mode === "K2M") {
     main.textContent = card.kanji;
     sub.textContent = card.word;
@@ -3463,12 +3447,12 @@ function reveal() {
 
 function changeCard(step) {
   if (!currentDeck.length) return;
+  roundNotice = "";
   index = (index + step + currentDeck.length) % currentDeck.length;
   resetCard();
 }
 
-function getConfidenceKey(card) {
-  const setName = document.getElementById("setSelect").value;
+function getConfidenceKey(card, setName = document.getElementById("setSelect").value) {
   const cardIdentity = [
     card.kanji || "",
     card.word || card.reading || "",
@@ -3483,42 +3467,20 @@ function rateCurrentCard(rating) {
   const card = currentDeck[index];
   if (!card || !["solid", "shaky", "hard"].includes(rating)) return;
 
-  const confidenceKey = card._confidenceKey || getConfidenceKey(card);
+  const selectedSet = document.getElementById("setSelect").value;
+  const confidenceKey = getConfidenceKey(card, selectedSet);
   confidenceRatings.set(confidenceKey, rating);
   saveConfidenceRatings();
 
-  const repeatTarget = rating === "hard" ? 3 : rating === "shaky" ? 1 : 0;
-  let pendingToKeep = Math.max(0, repeatTarget - (reviewSeenCounts.get(confidenceKey) || 0));
-  const nextDeck = currentDeck.slice(0, index + 1);
-  currentDeck.slice(index + 1).forEach(futureCard => {
-    if (futureCard._confidenceReview && futureCard._confidenceKey === confidenceKey) {
-      if (pendingToKeep > 0) {
-        nextDeck.push(futureCard);
-        pendingToKeep--;
-      }
-    } else {
-      nextDeck.push(futureCard);
-    }
-  });
-  currentDeck = nextDeck;
-
-  const pendingTotal = Math.max(0, repeatTarget - (reviewSeenCounts.get(confidenceKey) || 0));
-  let pendingExisting = currentDeck.slice(index + 1).filter(
-    futureCard => futureCard._confidenceReview && futureCard._confidenceKey === confidenceKey
-  ).length;
-  while (pendingExisting < pendingTotal) {
-    const reviewCopy = {
-      ...card,
-      _confidenceReview: true,
-      _confidenceKey: confidenceKey,
-      _reviewId: ++nextReviewId
-    };
-    const insertionIndex = Math.min(currentDeck.length, index + 3 + pendingExisting * 2);
-    currentDeck.splice(insertionIndex, 0, reviewCopy);
-    pendingExisting++;
+  roundNotice = "";
+  if (index + 1 < currentDeck.length) {
+    index++;
+  } else {
+    const roundCards = customPracticeCards || allLessons[selectedSet] || [];
+    currentDeck = buildReviewDeck(roundCards, selectedSet);
+    index = 0;
+    roundNotice = "New list prepared from your latest ratings";
   }
-
-  index = (index + 1) % currentDeck.length;
   resetCard();
 }
 
@@ -3598,7 +3560,117 @@ function syncStudySet(sourceId) {
   studySetSelectIds.forEach(selectId => {
     document.getElementById(selectId).value = selectedSet;
   });
+  customPracticeCards = null;
+  selectedCustomKanji.clear();
+  document.getElementById("customPracticeScope").textContent = "";
   loadDeck();
+}
+
+function getCustomKanjiCounts(cards) {
+  const kanjiCounts = new Map();
+  cards.forEach(card => {
+    const characters = new Set((card.kanji || "").match(/[一-龯々〆ヶ]/g) || []);
+    characters.forEach(character => {
+      kanjiCounts.set(character, (kanjiCounts.get(character) || 0) + 1);
+    });
+  });
+  return kanjiCounts;
+}
+
+function getCustomWordPool() {
+  const selectedSet = document.getElementById("customSetSelect").value;
+  return (allLessons[selectedSet] || []).filter(card =>
+    [...new Set((card.kanji || "").match(/[一-龯々〆ヶ]/g) || [])]
+      .some(character => selectedCustomKanji.has(character))
+  );
+}
+
+function updateCustomPracticeControls(selectedSet, kanjiCount, syncWordCount = false) {
+  const countInput = document.getElementById("customWordCount");
+  const startButton = document.getElementById("startCustomPracticeBtn");
+  const summary = document.getElementById("customPracticeSummary");
+  const matchingWords = getCustomWordPool().length;
+  const pageWordCount = (allLessons[selectedSet] || []).length;
+
+  countInput.max = String(matchingWords);
+  countInput.value = String(syncWordCount
+    ? Math.max(matchingWords, 1)
+    : Math.min(Math.max(Number(countInput.value) || 10, 1), matchingWords || 1));
+  countInput.disabled = matchingWords === 0;
+  startButton.disabled = matchingWords === 0;
+  summary.textContent =
+    `${selectedSet} · ${pageWordCount} words · ${kanjiCount} kanji · ` +
+    `${selectedCustomKanji.size} selected · ${matchingWords} matching words`;
+}
+
+function renderCustomPracticePage(syncWordCount = false) {
+  const selectedSet = document.getElementById("customSetSelect").value;
+  const cards = allLessons[selectedSet] || [];
+  const kanjiCounts = getCustomKanjiCounts(cards);
+  const list = document.getElementById("customKanjiList");
+  const selectedCount = kanjiCounts.size;
+
+  list.replaceChildren();
+  kanjiCounts.forEach((wordCount, character) => {
+    const item = document.createElement("li");
+    item.className = "custom-kanji-option";
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = character;
+    checkbox.checked = selectedCustomKanji.has(character);
+    checkbox.setAttribute("aria-label", `Select kanji ${character}`);
+    const glyph = document.createElement("strong");
+    glyph.textContent = character;
+    const count = document.createElement("span");
+    count.textContent = `${wordCount} ${wordCount === 1 ? "word" : "words"}`;
+    label.append(checkbox, glyph, count);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) selectedCustomKanji.add(character);
+      else selectedCustomKanji.delete(character);
+      updateCustomPracticeControls(selectedSet, selectedCount, true);
+    });
+    item.appendChild(label);
+    list.appendChild(item);
+  });
+  if (!kanjiCounts.size) {
+    const empty = document.createElement("li");
+    empty.className = "custom-kanji-empty";
+    empty.textContent = "No kanji are available for this study set.";
+    list.appendChild(empty);
+  }
+
+  updateCustomPracticeControls(selectedSet, selectedCount, syncWordCount);
+}
+
+function selectAllCustomKanji() {
+  selectedCustomKanji = new Set(getCustomKanjiCounts(
+    allLessons[document.getElementById("customSetSelect").value] || []
+  ).keys());
+  renderCustomPracticePage(true);
+}
+
+function clearCustomKanjiSelection() {
+  selectedCustomKanji.clear();
+  renderCustomPracticePage(true);
+}
+
+function startCustomPractice() {
+  const selectedSet = document.getElementById("customSetSelect").value;
+  const availableCards = getCustomWordPool();
+  if (!availableCards.length) return;
+
+  const requestedCount = Number(document.getElementById("customWordCount").value);
+  const wordCount = Math.min(
+    Math.max(Number.isInteger(requestedCount) ? requestedCount : 1, 1),
+    availableCards.length
+  );
+  document.getElementById("customWordCount").value = String(wordCount);
+  customPracticeCards = shuffleArray(availableCards).slice(0, wordCount);
+  loadDeck();
+  document.getElementById("customPracticeScope").textContent =
+    `Custom round · ${wordCount} words selected from ${selectedSet}.`;
+  setView("flashcardView");
 }
 
 function syncViewFromRoute() {
@@ -3853,13 +3925,14 @@ function appendKanjiStory(container, entry, headingTag = "h4") {
 function renderRtkSearchResult(entry) {
   const article = document.createElement("article");
   article.className = "search-result rtk-result";
+  const words = findWordsContainingKanji(entry.kanji);
   const heading = document.createElement("h3");
   heading.textContent = entry.kanji;
   article.appendChild(heading);
 
   const metadata = document.createElement("p");
   metadata.className = "rtk-meta";
-  metadata.textContent = `RTK keyword: ${entry.keyword || "Not available"} · Lesson ${entry.lesson || "?"} · Frame ${entry.frame || "?"}`;
+  metadata.textContent = entry.keyword || "Kanji story";
   article.appendChild(metadata);
 
   const mainStory = document.createElement("section");
@@ -3879,9 +3952,8 @@ function renderRtkSearchResult(entry) {
   article.appendChild(mainStory);
 
   const wordsHeading = document.createElement("h4");
-  wordsHeading.textContent = `Words containing ${entry.kanji}`;
+  wordsHeading.textContent = `Vocabulary · ${words.length}`;
   article.appendChild(wordsHeading);
-  const words = findWordsContainingKanji(entry.kanji);
   if (!words.length) {
     const empty = document.createElement("p");
     empty.textContent = "No matching words are available.";
@@ -3915,13 +3987,13 @@ function renderRtkSearchResult(entry) {
     const revealButton = document.createElement("button");
     revealButton.type = "button";
     revealButton.className = "action-button";
-    revealButton.textContent = "Reveal kanji stories";
+    revealButton.textContent = "View stories";
     const stories = document.createElement("div");
     stories.className = "rtk-word-stories";
     revealButton.addEventListener("click", () => {
       const isOpen = stories.style.display === "block";
       stories.style.display = isOpen ? "none" : "block";
-      revealButton.textContent = isOpen ? "Reveal kanji stories" : "Hide kanji stories";
+      revealButton.textContent = isOpen ? "View stories" : "Hide stories";
       if (!isOpen && !stories.dataset.loaded) {
         stories.dataset.loaded = "true";
         const characters = [...new Set([...word.word].filter(character => /[一-龯]/.test(character)))];
@@ -3942,13 +4014,13 @@ function renderRtkSearchResult(entry) {
   const toggleWordsButton = document.createElement("button");
   toggleWordsButton.type = "button";
   toggleWordsButton.className = "action-button rtk-toggle-words";
-  toggleWordsButton.textContent = `Show all words (${words.length})`;
+  toggleWordsButton.textContent = `Show vocabulary (${words.length})`;
   toggleWordsButton.setAttribute("aria-controls", wordList.id);
   toggleWordsButton.setAttribute("aria-expanded", "false");
   toggleWordsButton.addEventListener("click", () => {
     wordList.hidden = !wordList.hidden;
     const expanded = !wordList.hidden;
-    toggleWordsButton.textContent = expanded ? "Hide all words" : `Show all words (${words.length})`;
+    toggleWordsButton.textContent = expanded ? "Hide vocabulary" : `Show vocabulary (${words.length})`;
     toggleWordsButton.setAttribute("aria-expanded", String(expanded));
   });
   article.appendChild(toggleWordsButton);
@@ -4160,6 +4232,9 @@ document.getElementById("pageStudyStoryDialog").addEventListener("click", event 
 document.getElementById("mcqDirection").addEventListener("change", generateQuiz);
 document.getElementById("newQuizBtn").addEventListener("click", generateQuiz);
 document.getElementById("mcqForm").addEventListener("submit", submitQuiz);
+document.getElementById("startCustomPracticeBtn").addEventListener("click", startCustomPractice);
+document.getElementById("selectAllCustomKanjiBtn").addEventListener("click", selectAllCustomKanji);
+document.getElementById("clearCustomKanjiBtn").addEventListener("click", clearCustomKanjiSelection);
 document.getElementById("kanjiSearchForm").addEventListener("submit", event => {
   event.preventDefault();
   renderSearchResults(document.getElementById("kanjiSearchInput").value);
