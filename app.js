@@ -3250,9 +3250,11 @@ const allLessons = {
 let currentDeck = [];
 let index = 0;
 let mode = 'K2M'; 
+const radicalStudySetName = "Radicals (214)";
 const studySetSelectIds = ["setSelect", "pageStudySetSelect", "mcqSetSelect", "customSetSelect"];
 const viewRoutes = {
   searchView: "search",
+  radicalsView: "radicals",
   flashcardView: "flashcards",
   pageStudyView: "page-study",
   mcqView: "mcq",
@@ -3260,6 +3262,7 @@ const viewRoutes = {
 };
 const viewTitles = {
   searchView: "Kanji Search",
+  radicalsView: "Radicals",
   flashcardView: "Flashcards",
   pageStudyView: "Page Study",
   mcqView: "MCQ",
@@ -3270,6 +3273,9 @@ let mcqQuestions = [];
 let quizSubmitted = false;
 let rtkKanjiEntries = [];
 let rtkDataLoadPromise = null;
+let radicalEntries = [];
+let radicalStudyCards = [];
+let radicalLoadError = "";
 const confidenceStorageKey = "japaneseStudySensei:flashcardConfidence:v1";
 let confidenceRatings = new Map();
 let customPracticeCards = null;
@@ -3285,8 +3291,9 @@ function shuffleArray(items) {
   return shuffled;
 }
 
-function init() {
+async function init() {
   confidenceRatings = loadConfidenceRatings();
+  await loadRadicalData();
   studySetSelectIds.forEach(selectId => {
     const select = document.getElementById(selectId);
     Object.keys(allLessons).forEach(lesson => {
@@ -3300,6 +3307,7 @@ function init() {
   syncViewFromRoute();
   loadDeck();
   rtkDataLoadPromise = loadRtkKanjiData();
+  renderRadicalsPage();
 }
 
 function loadConfidenceRatings() {
@@ -3337,6 +3345,39 @@ async function loadRtkKanjiData() {
     console.error("Could not load RTK kanji data:", error);
   }
   return rtkKanjiEntries;
+}
+
+async function loadRadicalData() {
+  try {
+    const response = await fetch("./radicals_214.json");
+    if (!response.ok) throw new Error(`Radical data request failed (${response.status}).`);
+    const entries = await response.json();
+    if (!Array.isArray(entries) || entries.length !== 214 ||
+        entries.some(entry => typeof entry.radical !== "string" || !entry.radical)) {
+      throw new Error("Radical data must contain 214 valid entries.");
+    }
+
+    radicalEntries = entries;
+    radicalStudyCards = entries.map(entry => ({
+      kanji: entry.radical,
+      word: entry.hiragana || entry.japanese_name || entry.radical,
+      reading: entry.hiragana || entry.japanese_name || "",
+      romaji: entry.romaji || "",
+      meaning: entry.meaning || "",
+      radicalNumber: entry.number,
+      radicalStrokes: entry.strokes,
+      radicalName: entry.japanese_name || "",
+      radicalPosition: entry.position || "",
+      radicalVariants: Array.isArray(entry.variants) ? entry.variants : [],
+      exampleKanji: Array.isArray(entry.example_kanji) ? entry.example_kanji : []
+    }));
+    allLessons[radicalStudySetName] = radicalStudyCards;
+  } catch (error) {
+    radicalEntries = [];
+    radicalStudyCards = [];
+    radicalLoadError = error.message;
+    console.error("Could not load radical data:", error);
+  }
 }
 
 function setMode(newMode) {
@@ -3643,6 +3684,156 @@ function renderCustomPracticePage(syncWordCount = false) {
   updateCustomPracticeControls(selectedSet, selectedCount, syncWordCount);
 }
 
+function renderRadicalCard(entry) {
+  const article = document.createElement("article");
+  article.className = "radical-card";
+
+  const top = document.createElement("div");
+  top.className = "radical-card-top";
+  const number = document.createElement("span");
+  number.textContent = `RADICAL ${entry.number} · ${entry.strokes} STROKE${entry.strokes === 1 ? "" : "S"}`;
+  const glyph = document.createElement("strong");
+  glyph.className = "radical-glyph";
+  glyph.textContent = entry.radical;
+  top.append(number, glyph);
+
+  const meaning = document.createElement("h3");
+  meaning.textContent = entry.meaning || "Meaning unavailable";
+  const name = document.createElement("p");
+  name.className = "radical-reading";
+  name.textContent = [entry.japanese_name, entry.romaji].filter(Boolean).join(" · ");
+  const position = document.createElement("p");
+  position.className = "radical-position";
+  position.textContent = `Position: ${entry.position || "Not specified"}`;
+  article.append(top, meaning, name, position);
+
+  if (Array.isArray(entry.variants) && entry.variants.length) {
+    const variants = document.createElement("p");
+    variants.className = "radical-variants";
+    variants.textContent = `Variants · ${entry.variants.join(" / ")}`;
+    article.appendChild(variants);
+  }
+
+  const examplesHeading = document.createElement("h4");
+  examplesHeading.textContent = "Example kanji";
+  article.appendChild(examplesHeading);
+  const examples = document.createElement("div");
+  examples.className = "radical-examples";
+  (entry.example_kanji || []).forEach(character => {
+    const exampleButton = document.createElement("button");
+    exampleButton.type = "button";
+    exampleButton.className = "radical-example";
+    exampleButton.textContent = character;
+    exampleButton.setAttribute("aria-label", `View story for example kanji ${character}`);
+    exampleButton.addEventListener("click", () => showRadicalExampleStory(character));
+    examples.appendChild(exampleButton);
+  });
+  if (!examples.childElementCount) {
+    const noExamples = document.createElement("span");
+    noExamples.className = "radical-no-examples";
+    noExamples.textContent = "No examples listed";
+    examples.appendChild(noExamples);
+  }
+  article.appendChild(examples);
+
+  const actions = document.createElement("div");
+  actions.className = "radical-card-actions";
+  const practiceButton = document.createElement("button");
+  practiceButton.type = "button";
+  practiceButton.className = "action-button";
+  practiceButton.textContent = "Practice this radical";
+  practiceButton.addEventListener("click", () => startRadicalCard(entry));
+  actions.appendChild(practiceButton);
+  article.appendChild(actions);
+  appendStrokeGuide(article, entry.radical);
+  return article;
+}
+
+function renderRadicalsPage(query = "") {
+  const grid = document.getElementById("radicalGrid");
+  const status = document.getElementById("radicalSearchStatus");
+  const studyButtons = document.querySelectorAll("[data-radical-mode]");
+  grid.replaceChildren();
+
+  if (radicalLoadError) {
+    studyButtons.forEach(button => { button.disabled = true; });
+    status.textContent = `Radical data unavailable: ${radicalLoadError}`;
+    return;
+  }
+  studyButtons.forEach(button => { button.disabled = false; });
+
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const matches = radicalEntries.filter(entry => {
+    const fields = [
+      entry.radical,
+      entry.meaning,
+      entry.japanese_name,
+      entry.hiragana,
+      entry.romaji,
+      entry.position,
+      String(entry.number),
+      ...(entry.variants || []),
+      ...(entry.example_kanji || [])
+    ];
+    return !normalizedQuery || fields.some(value =>
+      value && value.toLocaleLowerCase().includes(normalizedQuery)
+    );
+  });
+  status.textContent = normalizedQuery
+    ? `${matches.length} of ${radicalEntries.length} radicals`
+    : `${radicalEntries.length} radicals`;
+
+  matches.forEach(entry => grid.appendChild(renderRadicalCard(entry)));
+}
+
+async function showRadicalExampleStory(character) {
+  if (rtkDataLoadPromise) await rtkDataLoadPromise;
+  const dialog = document.getElementById("radicalStoryDialog");
+  const title = document.getElementById("radicalStoryTitle");
+  const content = document.getElementById("radicalStoryContent");
+  title.textContent = `Story for ${character}`;
+  content.replaceChildren();
+  const entry = rtkKanjiEntries.find(kanjiEntry => kanjiEntry.kanji === character);
+  if (entry) {
+    appendKanjiStory(content, entry);
+  } else {
+    const message = document.createElement("p");
+    message.textContent = `No RTK story is available for ${character}.`;
+    content.appendChild(message);
+  }
+  if (!dialog.open) dialog.showModal();
+}
+
+function selectRadicalStudySet() {
+  studySetSelectIds.forEach(selectId => {
+    document.getElementById(selectId).value = radicalStudySetName;
+  });
+  customPracticeCards = null;
+  selectedCustomKanji.clear();
+  document.getElementById("customPracticeScope").textContent = "";
+}
+
+function openRadicalStudy(viewId) {
+  if (!radicalStudyCards.length) return;
+  selectRadicalStudySet();
+  loadDeck();
+  setView(viewId);
+}
+
+function startRadicalCard(entry) {
+  selectRadicalStudySet();
+  const card = radicalStudyCards.find(studyCard => studyCard.radicalNumber === entry.number);
+  if (!card) {
+    console.error(`Could not find radical ${entry.radical} in the study deck.`);
+    return;
+  }
+  customPracticeCards = [card];
+  loadDeck();
+  document.getElementById("customPracticeScope").textContent =
+    `Custom round · radical ${entry.radical} (${entry.meaning}).`;
+  setView("flashcardView");
+}
+
 function selectAllCustomKanji() {
   selectedCustomKanji = new Set(getCustomKanjiCounts(
     allLessons[document.getElementById("customSetSelect").value] || []
@@ -3742,9 +3933,13 @@ function renderPageStudy() {
       const dialog = document.getElementById("pageStudyStoryDialog");
       const title = document.getElementById("pageStudyStoryTitle");
       const content = document.getElementById("pageStudyStoryContent");
-      title.textContent = `Kanji stories for ${card.kanji || card.word || "this card"}`;
+      title.textContent = card.radicalNumber
+        ? `Example kanji stories for radical ${card.kanji}`
+        : `Kanji stories for ${card.kanji || card.word || "this card"}`;
       content.replaceChildren();
-      const characters = [...new Set([...(card.kanji || "")].filter(character => /[一-龯]/.test(character)))];
+      const characters = card.radicalNumber && Array.isArray(card.exampleKanji)
+        ? card.exampleKanji
+        : [...new Set([...(card.kanji || "")].filter(character => /[一-龯]/.test(character)))];
       const entriesByKanji = new Map(rtkKanjiEntries.map(entry => [entry.kanji, entry]));
       const stories = characters.map(character => entriesByKanji.get(character)).filter(Boolean);
       if (stories.length) {
@@ -4235,8 +4430,20 @@ document.getElementById("mcqForm").addEventListener("submit", submitQuiz);
 document.getElementById("startCustomPracticeBtn").addEventListener("click", startCustomPractice);
 document.getElementById("selectAllCustomKanjiBtn").addEventListener("click", selectAllCustomKanji);
 document.getElementById("clearCustomKanjiBtn").addEventListener("click", clearCustomKanjiSelection);
+document.getElementById("radicalSearchInput").addEventListener("input", event => {
+  renderRadicalsPage(event.currentTarget.value);
+});
+document.querySelectorAll("[data-radical-mode]").forEach(button => {
+  button.addEventListener("click", () => openRadicalStudy(button.dataset.radicalMode));
+});
+document.getElementById("closeRadicalStories").addEventListener("click", () => {
+  document.getElementById("radicalStoryDialog").close();
+});
+document.getElementById("radicalStoryDialog").addEventListener("click", event => {
+  if (event.target === event.currentTarget) event.currentTarget.close();
+});
 document.getElementById("kanjiSearchForm").addEventListener("submit", event => {
   event.preventDefault();
   renderSearchResults(document.getElementById("kanjiSearchInput").value);
 });
-init();
+init().catch(error => console.error("Could not initialize Japanese Study Sensei:", error));

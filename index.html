@@ -27,6 +27,7 @@
 
   <nav class="feature-nav" aria-label="Study tools">
     <button class="feature-btn active" type="button" data-view="searchView" aria-current="page">Kanji Search</button>
+    <button class="feature-btn" type="button" data-view="radicalsView" aria-current="false">Radicals</button>
     <button class="feature-btn" type="button" data-view="flashcardView" aria-current="false">Flashcards</button>
     <button class="feature-btn" type="button" data-view="pageStudyView" aria-current="false">Page Study</button>
     <button class="feature-btn" type="button" data-view="customPracticeView" aria-current="false">Custom Practice</button>
@@ -49,6 +50,38 @@
       </form>
       <p id="searchStatus" class="search-status" aria-live="polite"></p>
       <div id="searchResults" class="search-results"></div>
+    </section>
+
+    <section class="tool-view" id="radicalsView">
+      <div class="tool-heading radical-heading">
+        <div>
+          <span class="search-eyebrow">THE 214 CLASSICAL RADICALS</span>
+          <h2>Explore the building blocks.</h2>
+          <p>Explore meanings, readings, and example kanji. Practice all 214 through flashcards, page study, custom practice, or a quiz.</p>
+        </div>
+        <div class="radical-study-actions" aria-label="Study radicals">
+          <button type="button" class="action-button" data-radical-mode="pageStudyView">Page study</button>
+          <button type="button" class="action-button" data-radical-mode="customPracticeView">Custom practice</button>
+          <button type="button" class="action-button" data-radical-mode="mcqView">Quiz</button>
+          <button type="button" class="action-button primary-action" data-radical-mode="flashcardView">Flashcards</button>
+        </div>
+      </div>
+      <div class="radical-search">
+        <label class="sr-only" for="radicalSearchInput">Search radicals</label>
+        <input id="radicalSearchInput" type="search" placeholder="Find a radical by shape, name, or meaning" autocomplete="off">
+        <p id="radicalSearchStatus" class="search-status" aria-live="polite"></p>
+      </div>
+      <div id="radicalGrid" class="radical-grid"></div>
+      <dialog id="radicalStoryDialog" class="page-study-story-dialog" aria-labelledby="radicalStoryTitle">
+        <div class="page-study-story-header">
+          <div>
+            <span class="search-eyebrow">EXAMPLE KANJI</span>
+            <h2 id="radicalStoryTitle">Kanji story</h2>
+          </div>
+          <button type="button" class="action-button page-study-story-close" id="closeRadicalStories">Close</button>
+        </div>
+        <div id="radicalStoryContent" class="page-study-story-content"></div>
+      </dialog>
     </section>
 
     <section class="tool-view" id="flashcardView">

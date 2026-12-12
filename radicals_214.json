@@ -1,0 +1,3864 @@
+[
+  {
+    "number": 1,
+    "radical": "一",
+    "variants": [],
+    "strokes": 1,
+    "meaning": "one",
+    "japanese_name": "いち",
+    "hiragana": "いち",
+    "romaji": "ichi",
+    "position": "varies",
+    "example_kanji": [
+      "一",
+      "丁",
+      "七",
+      "三",
+      "上"
+    ]
+  },
+  {
+    "number": 2,
+    "radical": "丨",
+    "variants": [],
+    "strokes": 1,
+    "meaning": "line, vertical stroke",
+    "japanese_name": "たてぼう・ぼう",
+    "hiragana": "たてぼう・ぼう",
+    "romaji": "tatebou / bou",
+    "position": "varies",
+    "example_kanji": [
+      "中",
+      "串",
+      "個",
+      "豊"
+    ]
+  },
+  {
+    "number": 3,
+    "radical": "丶",
+    "variants": [],
+    "strokes": 1,
+    "meaning": "dot",
+    "japanese_name": "てん",
+    "hiragana": "てん",
+    "romaji": "ten",
+    "position": "varies",
+    "example_kanji": [
+      "丸",
+      "丹",
+      "主",
+      "丼"
+    ]
+  },
+  {
+    "number": 4,
+    "radical": "丿",
+    "variants": [
+      "乀",
+      "乁"
+    ],
+    "strokes": 1,
+    "meaning": "slash, bend",
+    "japanese_name": "の・はらいぼう",
+    "hiragana": "の・はらいぼう",
+    "romaji": "no / haraibou",
+    "position": "varies",
+    "example_kanji": [
+      "久",
+      "乏",
+      "乗",
+      "之"
+    ]
+  },
+  {
+    "number": 5,
+    "radical": "乙",
+    "variants": [
+      "乚",
+      "乛"
+    ],
+    "strokes": 1,
+    "meaning": "second, latter",
+    "japanese_name": "おつ・おつにょう・つりばり",
+    "hiragana": "おつ・おつにょう・つりばり",
+    "romaji": "otsu / otsunyou / tsuribari",
+    "position": "varies",
+    "example_kanji": [
+      "乙",
+      "九",
+      "乱",
+      "乳",
+      "乾"
+    ]
+  },
+  {
+    "number": 6,
+    "radical": "亅",
+    "variants": [],
+    "strokes": 1,
+    "meaning": "hook",
+    "japanese_name": "はねぼう・かぎ",
+    "hiragana": "はねぼう・かぎ",
+    "romaji": "hanebou / kagi",
+    "position": "varies",
+    "example_kanji": [
+      "了",
+      "予",
+      "争",
+      "事"
+    ]
+  },
+  {
+    "number": 7,
+    "radical": "二",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "two",
+    "japanese_name": "に",
+    "hiragana": "に",
+    "romaji": "ni",
+    "position": "varies",
+    "example_kanji": [
+      "二",
+      "五",
+      "井",
+      "互",
+      "亜"
+    ]
+  },
+  {
+    "number": 8,
+    "radical": "亠",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "lid",
+    "japanese_name": "なべぶた・けいさんかんむり",
+    "hiragana": "なべぶた・けいさんかんむり",
+    "romaji": "nabebuta / keisankanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "亡",
+      "交",
+      "京",
+      "享",
+      "高"
+    ]
+  },
+  {
+    "number": 9,
+    "radical": "人",
+    "variants": [
+      "亻",
+      "𠆢"
+    ],
+    "strokes": 2,
+    "meaning": "person, human",
+    "japanese_name": "ひと・にんべん・ひとやね",
+    "hiragana": "ひと・にんべん・ひとやね",
+    "romaji": "hito / ninben / hitoyane",
+    "position": "left (hen)",
+    "example_kanji": [
+      "人",
+      "休",
+      "体",
+      "作",
+      "使"
+    ]
+  },
+  {
+    "number": 10,
+    "radical": "儿",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "legs, human legs",
+    "japanese_name": "ひとあし・にんにょう",
+    "hiragana": "ひとあし・にんにょう",
+    "romaji": "hitoashi / ninnyou",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "元",
+      "兄",
+      "光",
+      "先",
+      "児"
+    ]
+  },
+  {
+    "number": 11,
+    "radical": "入",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "enter",
+    "japanese_name": "いる・いりがしら・いりやね",
+    "hiragana": "いる・いりがしら・いりやね",
+    "romaji": "iru / irigashira / iriyane",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "入",
+      "内",
+      "全",
+      "両"
+    ]
+  },
+  {
+    "number": 12,
+    "radical": "八",
+    "variants": [
+      "丷"
+    ],
+    "strokes": 2,
+    "meaning": "eight, divide",
+    "japanese_name": "はち・はちがしら",
+    "hiragana": "はち・はちがしら",
+    "romaji": "hachi / hachigashira",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "八",
+      "公",
+      "六",
+      "共",
+      "具"
+    ]
+  },
+  {
+    "number": 13,
+    "radical": "冂",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "wide, upside-down box",
+    "japanese_name": "けいがまえ・まきがまえ",
+    "hiragana": "けいがまえ・まきがまえ",
+    "romaji": "keigamae / makigamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "円",
+      "冊",
+      "再",
+      "冒"
+    ]
+  },
+  {
+    "number": 14,
+    "radical": "冖",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "cover, crown",
+    "japanese_name": "わかんむり・べきかんむり",
+    "hiragana": "わかんむり・べきかんむり",
+    "romaji": "wakanmuri / bekikanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "写",
+      "冠",
+      "冥",
+      "冗"
+    ]
+  },
+  {
+    "number": 15,
+    "radical": "冫",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "ice",
+    "japanese_name": "にすい",
+    "hiragana": "にすい",
+    "romaji": "nisui",
+    "position": "left (hen)",
+    "example_kanji": [
+      "冬",
+      "冷",
+      "凍",
+      "凝",
+      "准"
+    ]
+  },
+  {
+    "number": 16,
+    "radical": "几",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "table, desk",
+    "japanese_name": "つくえ・きにょう・かぜかんむり",
+    "hiragana": "つくえ・きにょう・かぜかんむり",
+    "romaji": "tsukue / kinyou / kazekanmuri",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "几",
+      "凡",
+      "処",
+      "凪",
+      "凱"
+    ]
+  },
+  {
+    "number": 17,
+    "radical": "凵",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "open box, receptacle",
+    "japanese_name": "うけばこ・かんにょう",
+    "hiragana": "うけばこ・かんにょう",
+    "romaji": "ukebako / kannyou",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "凶",
+      "出",
+      "凸",
+      "凹",
+      "函"
+    ]
+  },
+  {
+    "number": 18,
+    "radical": "刀",
+    "variants": [
+      "刂",
+      "⺈"
+    ],
+    "strokes": 2,
+    "meaning": "knife, sword",
+    "japanese_name": "かたな・りっとう",
+    "hiragana": "かたな・りっとう",
+    "romaji": "katana / rittou",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "刀",
+      "切",
+      "分",
+      "利",
+      "刻"
+    ]
+  },
+  {
+    "number": 19,
+    "radical": "力",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "power, strength",
+    "japanese_name": "ちから",
+    "hiragana": "ちから",
+    "romaji": "chikara",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "力",
+      "加",
+      "助",
+      "動",
+      "勝"
+    ]
+  },
+  {
+    "number": 20,
+    "radical": "勹",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "wrap, embrace",
+    "japanese_name": "つつみがまえ",
+    "hiragana": "つつみがまえ",
+    "romaji": "tsutsumigamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "包",
+      "句",
+      "旬",
+      "匂",
+      "勾"
+    ]
+  },
+  {
+    "number": 21,
+    "radical": "匕",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "spoon, ladle",
+    "japanese_name": "さじ・ひのひ",
+    "hiragana": "さじ・ひのひ",
+    "romaji": "saji / hinohi",
+    "position": "varies",
+    "example_kanji": [
+      "化",
+      "北",
+      "匙",
+      "比"
+    ]
+  },
+  {
+    "number": 22,
+    "radical": "匚",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "right open box",
+    "japanese_name": "はこがまえ",
+    "hiragana": "はこがまえ",
+    "romaji": "hakogamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "匠",
+      "匡",
+      "匪",
+      "匣"
+    ]
+  },
+  {
+    "number": 23,
+    "radical": "匸",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "hiding enclosure",
+    "japanese_name": "かくしがまえ",
+    "hiragana": "かくしがまえ",
+    "romaji": "kakushigamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "匹",
+      "区",
+      "医",
+      "匿"
+    ]
+  },
+  {
+    "number": 24,
+    "radical": "十",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "ten, complete",
+    "japanese_name": "じゅう",
+    "hiragana": "じゅう",
+    "romaji": "juu",
+    "position": "varies",
+    "example_kanji": [
+      "十",
+      "千",
+      "午",
+      "半",
+      "南"
+    ]
+  },
+  {
+    "number": 25,
+    "radical": "卜",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "divination, oracle",
+    "japanese_name": "ぼく・うらない・と",
+    "hiragana": "ぼく・うらない・と",
+    "romaji": "boku / uranai / to",
+    "position": "varies",
+    "example_kanji": [
+      "占",
+      "卦",
+      "臥",
+      "印"
+    ]
+  },
+  {
+    "number": 26,
+    "radical": "卩",
+    "variants": [
+      "㔾"
+    ],
+    "strokes": 2,
+    "meaning": "seal, stamp",
+    "japanese_name": "ふしづくり・まげわりふ",
+    "hiragana": "ふしづくり・まげわりふ",
+    "romaji": "fushizukuri / magewarifu",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "印",
+      "危",
+      "即",
+      "卵",
+      "巻"
+    ]
+  },
+  {
+    "number": 27,
+    "radical": "厂",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "cliff",
+    "japanese_name": "がんだれ",
+    "hiragana": "がんだれ",
+    "romaji": "gandare",
+    "position": "top-left (tare)",
+    "example_kanji": [
+      "厄",
+      "厚",
+      "原",
+      "歴",
+      "厳"
+    ]
+  },
+  {
+    "number": 28,
+    "radical": "厶",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "private, self",
+    "japanese_name": "む",
+    "hiragana": "む",
+    "romaji": "mu",
+    "position": "varies",
+    "example_kanji": [
+      "去",
+      "参",
+      "弁",
+      "台"
+    ]
+  },
+  {
+    "number": 29,
+    "radical": "又",
+    "variants": [],
+    "strokes": 2,
+    "meaning": "again, right hand",
+    "japanese_name": "また",
+    "hiragana": "また",
+    "romaji": "mata",
+    "position": "varies",
+    "example_kanji": [
+      "又",
+      "友",
+      "反",
+      "収",
+      "受"
+    ]
+  },
+  {
+    "number": 30,
+    "radical": "口",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "mouth, opening",
+    "japanese_name": "くち・くちへん",
+    "hiragana": "くち・くちへん",
+    "romaji": "kuchi / kuchihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "口",
+      "古",
+      "右",
+      "名",
+      "味"
+    ]
+  },
+  {
+    "number": 31,
+    "radical": "囗",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "enclosure, surround",
+    "japanese_name": "くにがまえ",
+    "hiragana": "くにがまえ",
+    "romaji": "kunigamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "四",
+      "回",
+      "国",
+      "園",
+      "図"
+    ]
+  },
+  {
+    "number": 32,
+    "radical": "土",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "earth, soil",
+    "japanese_name": "つち・つちへん",
+    "hiragana": "つち・つちへん",
+    "romaji": "tsuchi / tsuchihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "土",
+      "地",
+      "坂",
+      "場",
+      "城"
+    ]
+  },
+  {
+    "number": 33,
+    "radical": "士",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "scholar, samurai",
+    "japanese_name": "さむらい・さむらいかんむり",
+    "hiragana": "さむらい・さむらいかんむり",
+    "romaji": "samurai / samuraikanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "士",
+      "声",
+      "売",
+      "壮",
+      "壱"
+    ]
+  },
+  {
+    "number": 34,
+    "radical": "夂",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "go slowly, follow",
+    "japanese_name": "ふゆがしら・ちかんむり",
+    "hiragana": "ふゆがしら・ちかんむり",
+    "romaji": "fuyugashira / chikanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "冬",
+      "各",
+      "条",
+      "変"
+    ]
+  },
+  {
+    "number": 35,
+    "radical": "夊",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "go slowly, trailing legs",
+    "japanese_name": "すいにょう・なつあし",
+    "hiragana": "すいにょう・なつあし",
+    "romaji": "suinyou / natsuashi",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "夏",
+      "復",
+      "俊",
+      "愛"
+    ]
+  },
+  {
+    "number": 36,
+    "radical": "夕",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "evening, sunset",
+    "japanese_name": "ゆうべ・た",
+    "hiragana": "ゆうべ・た",
+    "romaji": "yuube / ta",
+    "position": "varies",
+    "example_kanji": [
+      "夕",
+      "外",
+      "多",
+      "夜",
+      "夢"
+    ]
+  },
+  {
+    "number": 37,
+    "radical": "大",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "big, large",
+    "japanese_name": "だい・だいかんむり",
+    "hiragana": "だい・だいかんむり",
+    "romaji": "dai / daikanmuri",
+    "position": "varies",
+    "example_kanji": [
+      "大",
+      "天",
+      "太",
+      "夫",
+      "奇"
+    ]
+  },
+  {
+    "number": 38,
+    "radical": "女",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "woman, female",
+    "japanese_name": "おんな・おんなへん",
+    "hiragana": "おんな・おんなへん",
+    "romaji": "onna / onnahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "女",
+      "好",
+      "妹",
+      "姉",
+      "始"
+    ]
+  },
+  {
+    "number": 39,
+    "radical": "子",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "child, seed",
+    "japanese_name": "こ・こへん",
+    "hiragana": "こ・こへん",
+    "romaji": "ko / kohen",
+    "position": "varies",
+    "example_kanji": [
+      "子",
+      "字",
+      "学",
+      "孝",
+      "孫"
+    ]
+  },
+  {
+    "number": 40,
+    "radical": "宀",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "roof",
+    "japanese_name": "うかんむり",
+    "hiragana": "うかんむり",
+    "romaji": "ukanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "安",
+      "守",
+      "家",
+      "室",
+      "定"
+    ]
+  },
+  {
+    "number": 41,
+    "radical": "寸",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "inch, thumb, measure",
+    "japanese_name": "すん",
+    "hiragana": "すん",
+    "romaji": "sun",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "寸",
+      "寺",
+      "対",
+      "専",
+      "導"
+    ]
+  },
+  {
+    "number": 42,
+    "radical": "小",
+    "variants": [
+      "⺌",
+      "⺍"
+    ],
+    "strokes": 3,
+    "meaning": "small, little",
+    "japanese_name": "しょう・ちいさい",
+    "hiragana": "しょう・ちいさい",
+    "romaji": "shou / chiisai",
+    "position": "varies",
+    "example_kanji": [
+      "小",
+      "少",
+      "尚",
+      "当",
+      "常"
+    ]
+  },
+  {
+    "number": 43,
+    "radical": "尢",
+    "variants": [
+      "尣",
+      "兀"
+    ],
+    "strokes": 3,
+    "meaning": "lame",
+    "japanese_name": "まげあし・おうにょう",
+    "hiragana": "まげあし・おうにょう",
+    "romaji": "mageashi / ounyou",
+    "position": "bottom-left (nyou)",
+    "example_kanji": [
+      "尤",
+      "就",
+      "尭"
+    ]
+  },
+  {
+    "number": 44,
+    "radical": "尸",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "corpse, body",
+    "japanese_name": "しかばね・しかばねかんむり・かばねだれ",
+    "hiragana": "しかばね・しかばねかんむり・かばねだれ",
+    "romaji": "shikabane / shikabanekanmuri / kabanedare",
+    "position": "top-left (tare)",
+    "example_kanji": [
+      "尺",
+      "局",
+      "居",
+      "屋",
+      "層"
+    ]
+  },
+  {
+    "number": 45,
+    "radical": "屮",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "sprout",
+    "japanese_name": "てつ・くさのめ",
+    "hiragana": "てつ・くさのめ",
+    "romaji": "tetsu / kusanome",
+    "position": "varies",
+    "example_kanji": [
+      "屯",
+      "出",
+      "逆"
+    ]
+  },
+  {
+    "number": 46,
+    "radical": "山",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "mountain",
+    "japanese_name": "やま・やまへん・やまかんむり",
+    "hiragana": "やま・やまへん・やまかんむり",
+    "romaji": "yama / yamahen / yamakanmuri",
+    "position": "varies",
+    "example_kanji": [
+      "山",
+      "岩",
+      "岸",
+      "島",
+      "峰"
+    ]
+  },
+  {
+    "number": 47,
+    "radical": "巛",
+    "variants": [
+      "川",
+      "巜"
+    ],
+    "strokes": 3,
+    "meaning": "river, stream",
+    "japanese_name": "かわ・まがりがわ",
+    "hiragana": "かわ・まがりがわ",
+    "romaji": "kawa / magarigawa",
+    "position": "varies",
+    "example_kanji": [
+      "川",
+      "州",
+      "巡",
+      "巣"
+    ]
+  },
+  {
+    "number": 48,
+    "radical": "工",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "work, craft",
+    "japanese_name": "たくみ・こう・たくみへん",
+    "hiragana": "たくみ・こう・たくみへん",
+    "romaji": "takumi / kou / takumihen",
+    "position": "varies",
+    "example_kanji": [
+      "工",
+      "左",
+      "巧",
+      "巨",
+      "差"
+    ]
+  },
+  {
+    "number": 49,
+    "radical": "己",
+    "variants": [
+      "已",
+      "巳"
+    ],
+    "strokes": 3,
+    "meaning": "oneself",
+    "japanese_name": "おのれ",
+    "hiragana": "おのれ",
+    "romaji": "onore",
+    "position": "varies",
+    "example_kanji": [
+      "己",
+      "巻",
+      "巽",
+      "巷"
+    ]
+  },
+  {
+    "number": 50,
+    "radical": "巾",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "cloth, towel, turban",
+    "japanese_name": "はば・はばへん・きんべん",
+    "hiragana": "はば・はばへん・きんべん",
+    "romaji": "haba / habahen / kinben",
+    "position": "left (hen)",
+    "example_kanji": [
+      "市",
+      "布",
+      "師",
+      "席",
+      "帯"
+    ]
+  },
+  {
+    "number": 51,
+    "radical": "干",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "dry, shield",
+    "japanese_name": "ほす・いちじゅう・かん",
+    "hiragana": "ほす・いちじゅう・かん",
+    "romaji": "hosu / ichijuu / kan",
+    "position": "varies",
+    "example_kanji": [
+      "干",
+      "平",
+      "年",
+      "幸",
+      "幹"
+    ]
+  },
+  {
+    "number": 52,
+    "radical": "幺",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "short thread, tiny",
+    "japanese_name": "いとがしら",
+    "hiragana": "いとがしら",
+    "romaji": "itogashira",
+    "position": "varies",
+    "example_kanji": [
+      "幻",
+      "幼",
+      "幽",
+      "幾"
+    ]
+  },
+  {
+    "number": 53,
+    "radical": "广",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "dotted cliff, shelter",
+    "japanese_name": "まだれ",
+    "hiragana": "まだれ",
+    "romaji": "madare",
+    "position": "top-left (tare)",
+    "example_kanji": [
+      "広",
+      "店",
+      "度",
+      "庭",
+      "府"
+    ]
+  },
+  {
+    "number": 54,
+    "radical": "廴",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "long stride",
+    "japanese_name": "えんにょう・いんにょう",
+    "hiragana": "えんにょう・いんにょう",
+    "romaji": "ennyou / innyou",
+    "position": "bottom-left (nyou)",
+    "example_kanji": [
+      "延",
+      "建",
+      "廷"
+    ]
+  },
+  {
+    "number": 55,
+    "radical": "廾",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "two hands, twenty",
+    "japanese_name": "にじゅうあし・こまぬき",
+    "hiragana": "にじゅうあし・こまぬき",
+    "romaji": "nijuuashi / komanuki",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "弁",
+      "弄",
+      "弊",
+      "戒"
+    ]
+  },
+  {
+    "number": 56,
+    "radical": "弋",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "shoot, arrow, stake",
+    "japanese_name": "しきがまえ・いぐるみ",
+    "hiragana": "しきがまえ・いぐるみ",
+    "romaji": "shikigamae / igurumi",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "式",
+      "弐",
+      "代",
+      "武"
+    ]
+  },
+  {
+    "number": 57,
+    "radical": "弓",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "bow",
+    "japanese_name": "ゆみ・ゆみへん",
+    "hiragana": "ゆみ・ゆみへん",
+    "romaji": "yumi / yumihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "弓",
+      "引",
+      "弟",
+      "弱",
+      "強"
+    ]
+  },
+  {
+    "number": 58,
+    "radical": "彐",
+    "variants": [
+      "彑",
+      "⺕"
+    ],
+    "strokes": 3,
+    "meaning": "snout, pig's head",
+    "japanese_name": "けいがしら・いのこがしら",
+    "hiragana": "けいがしら・いのこがしら",
+    "romaji": "keigashira / inokogashira",
+    "position": "varies",
+    "example_kanji": [
+      "当",
+      "録",
+      "雪",
+      "帰"
+    ]
+  },
+  {
+    "number": 59,
+    "radical": "彡",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "bristle, hair, rays",
+    "japanese_name": "さんづくり",
+    "hiragana": "さんづくり",
+    "romaji": "sanzukuri",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "形",
+      "彩",
+      "彫",
+      "影",
+      "杉"
+    ]
+  },
+  {
+    "number": 60,
+    "radical": "彳",
+    "variants": [],
+    "strokes": 3,
+    "meaning": "step, going person",
+    "japanese_name": "ぎょうにんべん",
+    "hiragana": "ぎょうにんべん",
+    "romaji": "gyouninben",
+    "position": "left (hen)",
+    "example_kanji": [
+      "役",
+      "往",
+      "待",
+      "後",
+      "徒"
+    ]
+  },
+  {
+    "number": 61,
+    "radical": "心",
+    "variants": [
+      "忄",
+      "⺗"
+    ],
+    "strokes": 4,
+    "meaning": "heart, mind, spirit",
+    "japanese_name": "こころ・りっしんべん・したごころ",
+    "hiragana": "こころ・りっしんべん・したごころ",
+    "romaji": "kokoro / risshinben / shitagokoro",
+    "position": "varies",
+    "example_kanji": [
+      "心",
+      "思",
+      "急",
+      "性",
+      "情"
+    ]
+  },
+  {
+    "number": 62,
+    "radical": "戈",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "halberd, spear",
+    "japanese_name": "ほこ・ほこづくり・かのほこ",
+    "hiragana": "ほこ・ほこづくり・かのほこ",
+    "romaji": "hoko / hokozukuri / kanohoko",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "成",
+      "我",
+      "戦",
+      "戯",
+      "戒"
+    ]
+  },
+  {
+    "number": 63,
+    "radical": "戶",
+    "variants": [
+      "戸",
+      "户"
+    ],
+    "strokes": 4,
+    "meaning": "door, household",
+    "japanese_name": "と・とだれ・とびらのと",
+    "hiragana": "と・とだれ・とびらのと",
+    "romaji": "to / todare / tobiranoto",
+    "position": "top-left (tare)",
+    "example_kanji": [
+      "戸",
+      "所",
+      "房",
+      "扇",
+      "扉"
+    ]
+  },
+  {
+    "number": 64,
+    "radical": "手",
+    "variants": [
+      "扌",
+      "龵"
+    ],
+    "strokes": 4,
+    "meaning": "hand",
+    "japanese_name": "て・てへん",
+    "hiragana": "て・てへん",
+    "romaji": "te / tehen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "手",
+      "打",
+      "持",
+      "指",
+      "投"
+    ]
+  },
+  {
+    "number": 65,
+    "radical": "支",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "branch",
+    "japanese_name": "しにょう・えだにょう",
+    "hiragana": "しにょう・えだにょう",
+    "romaji": "shinyou / edanyou",
+    "position": "varies",
+    "example_kanji": [
+      "支",
+      "技",
+      "枝",
+      "鼓"
+    ]
+  },
+  {
+    "number": 66,
+    "radical": "攴",
+    "variants": [
+      "攵"
+    ],
+    "strokes": 4,
+    "meaning": "rap, tap, strike",
+    "japanese_name": "ぼくづくり・のぶん・とまた",
+    "hiragana": "ぼくづくり・のぶん・とまた",
+    "romaji": "bokuzukuri / nobun / tomata",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "改",
+      "放",
+      "政",
+      "教",
+      "数"
+    ]
+  },
+  {
+    "number": 67,
+    "radical": "文",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "script, literature, writing",
+    "japanese_name": "ぶん・ぶんにょう",
+    "hiragana": "ぶん・ぶんにょう",
+    "romaji": "bun / bunnyou",
+    "position": "varies",
+    "example_kanji": [
+      "文",
+      "斎",
+      "対",
+      "紋"
+    ]
+  },
+  {
+    "number": 68,
+    "radical": "斗",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "dipper, ladle",
+    "japanese_name": "とます",
+    "hiragana": "とます",
+    "romaji": "tomasu",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "斗",
+      "料",
+      "斜",
+      "科"
+    ]
+  },
+  {
+    "number": 69,
+    "radical": "斤",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "axe, catty",
+    "japanese_name": "おの・おのづくり・きん",
+    "hiragana": "おの・おのづくり・きん",
+    "romaji": "ono / onozukuri / kin",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "斤",
+      "新",
+      "断",
+      "斬",
+      "斯"
+    ]
+  },
+  {
+    "number": 70,
+    "radical": "方",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "square, direction",
+    "japanese_name": "ほう・ほうへん・かたへん",
+    "hiragana": "ほう・ほうへん・かたへん",
+    "romaji": "hou / houhen / katahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "方",
+      "旅",
+      "族",
+      "旗",
+      "施"
+    ]
+  },
+  {
+    "number": 71,
+    "radical": "无",
+    "variants": [
+      "旡"
+    ],
+    "strokes": 4,
+    "meaning": "not, without",
+    "japanese_name": "なし・すでのつくり",
+    "hiragana": "なし・すでのつくり",
+    "romaji": "nashi / sudenotsukuri",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "既",
+      "概",
+      "慨"
+    ]
+  },
+  {
+    "number": 72,
+    "radical": "日",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "sun, day",
+    "japanese_name": "ひ・にち・ひへん",
+    "hiragana": "ひ・にち・ひへん",
+    "romaji": "hi / nichi / hihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "日",
+      "明",
+      "時",
+      "晴",
+      "早"
+    ]
+  },
+  {
+    "number": 73,
+    "radical": "曰",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "say, flat sun",
+    "japanese_name": "ひらび・いわく",
+    "hiragana": "ひらび",
+    "romaji": "hirabi",
+    "position": "varies",
+    "example_kanji": [
+      "曲",
+      "更",
+      "書",
+      "最",
+      "替"
+    ]
+  },
+  {
+    "number": 74,
+    "radical": "月",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "moon, month",
+    "japanese_name": "つき・つきへん",
+    "hiragana": "つきへん",
+    "romaji": "tsukihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "月",
+      "有",
+      "服",
+      "朝",
+      "期"
+    ]
+  },
+  {
+    "number": 75,
+    "radical": "木",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "tree, wood",
+    "japanese_name": "き・きへん",
+    "hiragana": "きへん",
+    "romaji": "kihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "木",
+      "本",
+      "村",
+      "林",
+      "森"
+    ]
+  },
+  {
+    "number": 76,
+    "radical": "欠",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "lack, yawn",
+    "japanese_name": "あくび・かける",
+    "hiragana": "あくび",
+    "romaji": "akubi",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "欠",
+      "次",
+      "欲",
+      "歌",
+      "歓"
+    ]
+  },
+  {
+    "number": 77,
+    "radical": "止",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "stop",
+    "japanese_name": "とめる・とめへん",
+    "hiragana": "とめる",
+    "romaji": "tomeru",
+    "position": "varies",
+    "example_kanji": [
+      "止",
+      "正",
+      "歩",
+      "武",
+      "歴"
+    ]
+  },
+  {
+    "number": 78,
+    "radical": "歹",
+    "variants": [
+      "歺"
+    ],
+    "strokes": 4,
+    "meaning": "death, decay, bad",
+    "japanese_name": "がつ・がつへん・かばねへん",
+    "hiragana": "がつへん",
+    "romaji": "gatsuhen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "死",
+      "残",
+      "殊",
+      "殖",
+      "殉"
+    ]
+  },
+  {
+    "number": 79,
+    "radical": "殳",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "weapon, lance, strike",
+    "japanese_name": "るまた・ほこづくり",
+    "hiragana": "るまた",
+    "romaji": "rumata",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "段",
+      "殺",
+      "殻",
+      "殿",
+      "殴"
+    ]
+  },
+  {
+    "number": 80,
+    "radical": "毋",
+    "variants": [
+      "母",
+      "⺟"
+    ],
+    "strokes": 4,
+    "meaning": "do not, mother",
+    "japanese_name": "なかれ・はは",
+    "hiragana": "なかれ",
+    "romaji": "nakare",
+    "position": "varies",
+    "example_kanji": [
+      "母",
+      "毎",
+      "毒"
+    ]
+  },
+  {
+    "number": 81,
+    "radical": "比",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "compare",
+    "japanese_name": "くらべる・ならびひ",
+    "hiragana": "くらべる",
+    "romaji": "kuraberu",
+    "position": "varies",
+    "example_kanji": [
+      "比",
+      "皆",
+      "批"
+    ]
+  },
+  {
+    "number": 82,
+    "radical": "毛",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "fur, hair",
+    "japanese_name": "け",
+    "hiragana": "け",
+    "romaji": "ke",
+    "position": "varies",
+    "example_kanji": [
+      "毛",
+      "尾",
+      "毫",
+      "耗"
+    ]
+  },
+  {
+    "number": 83,
+    "radical": "氏",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "clan, surname",
+    "japanese_name": "うじ",
+    "hiragana": "うじ",
+    "romaji": "uji",
+    "position": "varies",
+    "example_kanji": [
+      "氏",
+      "民",
+      "紙",
+      "底"
+    ]
+  },
+  {
+    "number": 84,
+    "radical": "气",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "steam, air, breath",
+    "japanese_name": "きがまえ",
+    "hiragana": "きがまえ",
+    "romaji": "kigamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "気",
+      "汽",
+      "氛",
+      "氧"
+    ]
+  },
+  {
+    "number": 85,
+    "radical": "水",
+    "variants": [
+      "氵",
+      "氺"
+    ],
+    "strokes": 4,
+    "meaning": "water",
+    "japanese_name": "みず・さんずい・したみず",
+    "hiragana": "さんずい",
+    "romaji": "sanzui",
+    "position": "left (hen)",
+    "example_kanji": [
+      "水",
+      "池",
+      "海",
+      "泳",
+      "流"
+    ]
+  },
+  {
+    "number": 86,
+    "radical": "火",
+    "variants": [
+      "灬"
+    ],
+    "strokes": 4,
+    "meaning": "fire",
+    "japanese_name": "ひ・ひへん・れっか",
+    "hiragana": "ひへん",
+    "romaji": "hihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "火",
+      "灯",
+      "焼",
+      "熱",
+      "無"
+    ]
+  },
+  {
+    "number": 87,
+    "radical": "爪",
+    "variants": [
+      "爫",
+      "⺤"
+    ],
+    "strokes": 4,
+    "meaning": "claw, nail",
+    "japanese_name": "つめ・つめかんむり",
+    "hiragana": "つめかんむり",
+    "romaji": "tsumekanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "爪",
+      "争",
+      "為",
+      "爵",
+      "妥"
+    ]
+  },
+  {
+    "number": 88,
+    "radical": "父",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "father",
+    "japanese_name": "ちち",
+    "hiragana": "ちち",
+    "romaji": "chichi",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "父",
+      "交",
+      "釜",
+      "爺"
+    ]
+  },
+  {
+    "number": 89,
+    "radical": "爻",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "mix, double X, trigrams",
+    "japanese_name": "め・こう",
+    "hiragana": "こう",
+    "romaji": "kou",
+    "position": "varies",
+    "example_kanji": [
+      "爽",
+      "爾",
+      "肴"
+    ]
+  },
+  {
+    "number": 90,
+    "radical": "爿",
+    "variants": [
+      "丬"
+    ],
+    "strokes": 4,
+    "meaning": "split wood, half tree trunk",
+    "japanese_name": "しょうへん",
+    "hiragana": "しょうへん",
+    "romaji": "shouhen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "将",
+      "状",
+      "壮",
+      "装"
+    ]
+  },
+  {
+    "number": 91,
+    "radical": "片",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "slice, piece",
+    "japanese_name": "かた・かたへん",
+    "hiragana": "かたへん",
+    "romaji": "katahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "片",
+      "版",
+      "牌",
+      "牒"
+    ]
+  },
+  {
+    "number": 92,
+    "radical": "牙",
+    "variants": [],
+    "strokes": 4,
+    "meaning": "fang, tusk",
+    "japanese_name": "きば・きばへん",
+    "hiragana": "きば",
+    "romaji": "kiba",
+    "position": "varies",
+    "example_kanji": [
+      "牙",
+      "芽",
+      "邪",
+      "雅"
+    ]
+  },
+  {
+    "number": 93,
+    "radical": "牛",
+    "variants": [
+      "牜",
+      "⺧"
+    ],
+    "strokes": 4,
+    "meaning": "cow, ox",
+    "japanese_name": "うし・うしへん",
+    "hiragana": "うしへん",
+    "romaji": "ushihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "牛",
+      "物",
+      "特",
+      "牧",
+      "犠"
+    ]
+  },
+  {
+    "number": 94,
+    "radical": "犬",
+    "variants": [
+      "犭"
+    ],
+    "strokes": 4,
+    "meaning": "dog, beast",
+    "japanese_name": "いぬ・けものへん",
+    "hiragana": "けものへん",
+    "romaji": "kemonohen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "犬",
+      "犯",
+      "独",
+      "猫",
+      "獣"
+    ]
+  },
+  {
+    "number": 95,
+    "radical": "玄",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "dark, profound, mysterious",
+    "japanese_name": "げん",
+    "hiragana": "げん",
+    "romaji": "gen",
+    "position": "varies",
+    "example_kanji": [
+      "玄",
+      "率",
+      "弦",
+      "舷"
+    ]
+  },
+  {
+    "number": 96,
+    "radical": "玉",
+    "variants": [
+      "王",
+      "⺩"
+    ],
+    "strokes": 5,
+    "meaning": "jade, jewel, ball",
+    "japanese_name": "たま・たまへん・おうへん",
+    "hiragana": "たまへん",
+    "romaji": "tamahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "玉",
+      "王",
+      "球",
+      "理",
+      "現"
+    ]
+  },
+  {
+    "number": 97,
+    "radical": "瓜",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "melon",
+    "japanese_name": "うり",
+    "hiragana": "うり",
+    "romaji": "uri",
+    "position": "varies",
+    "example_kanji": [
+      "瓜",
+      "孤",
+      "弧",
+      "瓢"
+    ]
+  },
+  {
+    "number": 98,
+    "radical": "瓦",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "tile",
+    "japanese_name": "かわら",
+    "hiragana": "かわら",
+    "romaji": "kawara",
+    "position": "varies",
+    "example_kanji": [
+      "瓦",
+      "瓶",
+      "甄"
+    ]
+  },
+  {
+    "number": 99,
+    "radical": "甘",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "sweet",
+    "japanese_name": "あまい",
+    "hiragana": "あまい",
+    "romaji": "amai",
+    "position": "varies",
+    "example_kanji": [
+      "甘",
+      "甚",
+      "某",
+      "紺"
+    ]
+  },
+  {
+    "number": 100,
+    "radical": "生",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "life, birth, raw",
+    "japanese_name": "うまれる",
+    "hiragana": "うまれる",
+    "romaji": "umareru",
+    "position": "varies",
+    "example_kanji": [
+      "生",
+      "産",
+      "星",
+      "姓",
+      "性"
+    ]
+  },
+  {
+    "number": 101,
+    "radical": "用",
+    "variants": [
+      "甩"
+    ],
+    "strokes": 5,
+    "meaning": "use",
+    "japanese_name": "もちいる",
+    "hiragana": "もちいる",
+    "romaji": "mochiiru",
+    "position": "varies",
+    "example_kanji": [
+      "用",
+      "角",
+      "通",
+      "勇"
+    ]
+  },
+  {
+    "number": 102,
+    "radical": "田",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "rice field",
+    "japanese_name": "た・たへん",
+    "hiragana": "たへん",
+    "romaji": "tahen",
+    "position": "varies",
+    "example_kanji": [
+      "田",
+      "男",
+      "町",
+      "界",
+      "留"
+    ]
+  },
+  {
+    "number": 103,
+    "radical": "疋",
+    "variants": [
+      "⺪"
+    ],
+    "strokes": 5,
+    "meaning": "bolt of cloth, foot",
+    "japanese_name": "ひき・ひきへん",
+    "hiragana": "ひきへん",
+    "romaji": "hikihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "疏",
+      "疑",
+      "疎",
+      "礎"
+    ]
+  },
+  {
+    "number": 104,
+    "radical": "疒",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "sickness, illness",
+    "japanese_name": "やまいだれ",
+    "hiragana": "やまいだれ",
+    "romaji": "yamaidare",
+    "position": "top-left (tare)",
+    "example_kanji": [
+      "病",
+      "痛",
+      "疾",
+      "疲",
+      "症"
+    ]
+  },
+  {
+    "number": 105,
+    "radical": "癶",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "footsteps, dotted tent",
+    "japanese_name": "はつがしら",
+    "hiragana": "はつがしら",
+    "romaji": "hatsugashira",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "発",
+      "登",
+      "癸"
+    ]
+  },
+  {
+    "number": 106,
+    "radical": "白",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "white",
+    "japanese_name": "しろ・しろへん",
+    "hiragana": "しろ",
+    "romaji": "shiro",
+    "position": "varies",
+    "example_kanji": [
+      "白",
+      "百",
+      "的",
+      "皆",
+      "皇"
+    ]
+  },
+  {
+    "number": 107,
+    "radical": "皮",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "skin, hide, leather",
+    "japanese_name": "けがわ・ひのかわ",
+    "hiragana": "けがわ",
+    "romaji": "kegawa",
+    "position": "varies",
+    "example_kanji": [
+      "皮",
+      "波",
+      "破",
+      "被",
+      "彼"
+    ]
+  },
+  {
+    "number": 108,
+    "radical": "皿",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "dish, plate",
+    "japanese_name": "さら",
+    "hiragana": "さら",
+    "romaji": "sara",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "皿",
+      "盆",
+      "益",
+      "盛",
+      "監"
+    ]
+  },
+  {
+    "number": 109,
+    "radical": "目",
+    "variants": [
+      "罒",
+      "⺫"
+    ],
+    "strokes": 5,
+    "meaning": "eye",
+    "japanese_name": "め・めへん",
+    "hiragana": "めへん",
+    "romaji": "mehen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "目",
+      "直",
+      "相",
+      "眠",
+      "眼"
+    ]
+  },
+  {
+    "number": 110,
+    "radical": "矛",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "spear, halberd",
+    "japanese_name": "ほこ・ほこへん",
+    "hiragana": "ほこ",
+    "romaji": "hoko",
+    "position": "left (hen)",
+    "example_kanji": [
+      "矛",
+      "柔",
+      "務",
+      "霧"
+    ]
+  },
+  {
+    "number": 111,
+    "radical": "矢",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "arrow",
+    "japanese_name": "や・やへん",
+    "hiragana": "やへん",
+    "romaji": "yahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "矢",
+      "知",
+      "短",
+      "族",
+      "矯"
+    ]
+  },
+  {
+    "number": 112,
+    "radical": "石",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "stone, rock",
+    "japanese_name": "いし・いしへん",
+    "hiragana": "いしへん",
+    "romaji": "ishihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "石",
+      "研",
+      "砂",
+      "破",
+      "確"
+    ]
+  },
+  {
+    "number": 113,
+    "radical": "示",
+    "variants": [
+      "礻"
+    ],
+    "strokes": 5,
+    "meaning": "spirit, altar, show",
+    "japanese_name": "しめす・しめすへん",
+    "hiragana": "しめすへん",
+    "romaji": "shimesuhen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "示",
+      "社",
+      "神",
+      "祝",
+      "福"
+    ]
+  },
+  {
+    "number": 114,
+    "radical": "禸",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "track, footprint",
+    "japanese_name": "ぐうのあし",
+    "hiragana": "ぐうのあし",
+    "romaji": "guunoashi",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "禹",
+      "禺",
+      "禽",
+      "離"
+    ]
+  },
+  {
+    "number": 115,
+    "radical": "禾",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "grain, rice plant",
+    "japanese_name": "のぎ・のぎへん",
+    "hiragana": "のぎへん",
+    "romaji": "nogihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "私",
+      "秋",
+      "科",
+      "秒",
+      "種"
+    ]
+  },
+  {
+    "number": 116,
+    "radical": "穴",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "cave, hole",
+    "japanese_name": "あな・あなかんむり",
+    "hiragana": "あなかんむり",
+    "romaji": "anakanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "穴",
+      "空",
+      "究",
+      "突",
+      "窓"
+    ]
+  },
+  {
+    "number": 117,
+    "radical": "立",
+    "variants": [],
+    "strokes": 5,
+    "meaning": "stand, erect",
+    "japanese_name": "たつ・たつへん",
+    "hiragana": "たつへん",
+    "romaji": "tatsuhen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "立",
+      "章",
+      "童",
+      "競",
+      "端"
+    ]
+  },
+  {
+    "number": 118,
+    "radical": "竹",
+    "variants": [
+      "⺮"
+    ],
+    "strokes": 6,
+    "meaning": "bamboo",
+    "japanese_name": "たけ・たけかんむり",
+    "hiragana": "たけかんむり",
+    "romaji": "takekanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "竹",
+      "笑",
+      "第",
+      "答",
+      "算"
+    ]
+  },
+  {
+    "number": 119,
+    "radical": "米",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "rice",
+    "japanese_name": "こめ・こめへん",
+    "hiragana": "こめへん",
+    "romaji": "komehen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "米",
+      "料",
+      "粉",
+      "精",
+      "糖"
+    ]
+  },
+  {
+    "number": 120,
+    "radical": "糸",
+    "variants": [
+      "糹"
+    ],
+    "strokes": 6,
+    "meaning": "silk, thread",
+    "japanese_name": "いと・いとへん",
+    "hiragana": "いとへん",
+    "romaji": "itohen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "糸",
+      "紙",
+      "組",
+      "絵",
+      "線"
+    ]
+  },
+  {
+    "number": 121,
+    "radical": "缶",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "jar, earthenware, can",
+    "japanese_name": "ほとぎ・ほとぎへん・かん",
+    "hiragana": "ほとぎ",
+    "romaji": "hotogi",
+    "position": "left (hen)",
+    "example_kanji": [
+      "缶",
+      "陶",
+      "窯",
+      "鬱"
+    ]
+  },
+  {
+    "number": 122,
+    "radical": "网",
+    "variants": [
+      "罒",
+      "⺲",
+      "罓",
+      "⺳"
+    ],
+    "strokes": 6,
+    "meaning": "net",
+    "japanese_name": "あみがしら・あみめ",
+    "hiragana": "あみがしら",
+    "romaji": "amigashira",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "罪",
+      "置",
+      "罰",
+      "署",
+      "羅"
+    ]
+  },
+  {
+    "number": 123,
+    "radical": "羊",
+    "variants": [
+      "⺶",
+      "⺷"
+    ],
+    "strokes": 6,
+    "meaning": "sheep",
+    "japanese_name": "ひつじ・ひつじへん",
+    "hiragana": "ひつじ",
+    "romaji": "hitsuji",
+    "position": "varies",
+    "example_kanji": [
+      "羊",
+      "美",
+      "着",
+      "群",
+      "義"
+    ]
+  },
+  {
+    "number": 124,
+    "radical": "羽",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "feather, wing",
+    "japanese_name": "はね",
+    "hiragana": "はね",
+    "romaji": "hane",
+    "position": "varies",
+    "example_kanji": [
+      "羽",
+      "習",
+      "翌",
+      "翻",
+      "翼"
+    ]
+  },
+  {
+    "number": 125,
+    "radical": "老",
+    "variants": [
+      "耂"
+    ],
+    "strokes": 6,
+    "meaning": "old, aged",
+    "japanese_name": "おいかんむり・おいがしら",
+    "hiragana": "おいかんむり",
+    "romaji": "oikanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "老",
+      "考",
+      "者",
+      "孝"
+    ]
+  },
+  {
+    "number": 126,
+    "radical": "而",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "beard, and, yet",
+    "japanese_name": "しかして・しこうして",
+    "hiragana": "しかして",
+    "romaji": "shikashite",
+    "position": "varies",
+    "example_kanji": [
+      "耐",
+      "端",
+      "需",
+      "儒"
+    ]
+  },
+  {
+    "number": 127,
+    "radical": "耒",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "plow",
+    "japanese_name": "すき・すきへん・らいすき",
+    "hiragana": "すきへん",
+    "romaji": "sukihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "耕",
+      "耗",
+      "籍",
+      "藉"
+    ]
+  },
+  {
+    "number": 128,
+    "radical": "耳",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "ear",
+    "japanese_name": "みみ・みみへん",
+    "hiragana": "みみへん",
+    "romaji": "mimihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "耳",
+      "聞",
+      "職",
+      "聴",
+      "聖"
+    ]
+  },
+  {
+    "number": 129,
+    "radical": "聿",
+    "variants": [
+      "⺻",
+      "肀"
+    ],
+    "strokes": 6,
+    "meaning": "brush, writing brush",
+    "japanese_name": "ふでづくり",
+    "hiragana": "ふでづくり",
+    "romaji": "fudezukuri",
+    "position": "varies",
+    "example_kanji": [
+      "粛",
+      "書",
+      "筆",
+      "津",
+      "建"
+    ]
+  },
+  {
+    "number": 130,
+    "radical": "肉",
+    "variants": [
+      "⺼",
+      "月"
+    ],
+    "strokes": 6,
+    "meaning": "meat, flesh, body",
+    "japanese_name": "にく・にくづき",
+    "hiragana": "にくづき",
+    "romaji": "nikuzuki",
+    "position": "left (hen)",
+    "example_kanji": [
+      "肉",
+      "肌",
+      "背",
+      "腕",
+      "臓"
+    ]
+  },
+  {
+    "number": 131,
+    "radical": "臣",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "minister, official, retainer",
+    "japanese_name": "しん",
+    "hiragana": "しん",
+    "romaji": "shin",
+    "position": "varies",
+    "example_kanji": [
+      "臣",
+      "臥",
+      "臨",
+      "堅",
+      "賢"
+    ]
+  },
+  {
+    "number": 132,
+    "radical": "自",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "self, nose",
+    "japanese_name": "みずから",
+    "hiragana": "みずから",
+    "romaji": "mizukara",
+    "position": "varies",
+    "example_kanji": [
+      "自",
+      "臭",
+      "息",
+      "鼻"
+    ]
+  },
+  {
+    "number": 133,
+    "radical": "至",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "arrive, reach",
+    "japanese_name": "いたる・いたるへん",
+    "hiragana": "いたる",
+    "romaji": "itaru",
+    "position": "varies",
+    "example_kanji": [
+      "至",
+      "致",
+      "室",
+      "屋",
+      "台"
+    ]
+  },
+  {
+    "number": 134,
+    "radical": "臼",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "mortar",
+    "japanese_name": "うす",
+    "hiragana": "うす",
+    "romaji": "usu",
+    "position": "varies",
+    "example_kanji": [
+      "臼",
+      "旧",
+      "興",
+      "与",
+      "挙"
+    ]
+  },
+  {
+    "number": 135,
+    "radical": "舌",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "tongue",
+    "japanese_name": "した・したへん",
+    "hiragana": "したへん",
+    "romaji": "shitahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "舌",
+      "乱",
+      "辞",
+      "舗",
+      "館"
+    ]
+  },
+  {
+    "number": 136,
+    "radical": "舛",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "oppose, dance, error",
+    "japanese_name": "まいあし・ます",
+    "hiragana": "まいあし",
+    "romaji": "maiashi",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "舞",
+      "瞬",
+      "隣",
+      "傑"
+    ]
+  },
+  {
+    "number": 137,
+    "radical": "舟",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "boat, ship",
+    "japanese_name": "ふね・ふねへん",
+    "hiragana": "ふねへん",
+    "romaji": "funehen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "舟",
+      "船",
+      "航",
+      "般",
+      "艦"
+    ]
+  },
+  {
+    "number": 138,
+    "radical": "艮",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "stopping, northeast, stubborn",
+    "japanese_name": "こん・うしとら・ねづくり",
+    "hiragana": "うしとら",
+    "romaji": "ushitora",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "良",
+      "根",
+      "銀",
+      "限",
+      "退"
+    ]
+  },
+  {
+    "number": 139,
+    "radical": "色",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "color, appearance",
+    "japanese_name": "いろ",
+    "hiragana": "いろ",
+    "romaji": "iro",
+    "position": "varies",
+    "example_kanji": [
+      "色",
+      "艶",
+      "絶"
+    ]
+  },
+  {
+    "number": 140,
+    "radical": "艸",
+    "variants": [
+      "艹",
+      "⺾",
+      "⺿",
+      "⻀"
+    ],
+    "strokes": 6,
+    "meaning": "grass, plant",
+    "japanese_name": "くさ・くさかんむり",
+    "hiragana": "くさかんむり",
+    "romaji": "kusakanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "草",
+      "花",
+      "茶",
+      "薬",
+      "葉"
+    ]
+  },
+  {
+    "number": 141,
+    "radical": "虍",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "tiger, tiger stripes",
+    "japanese_name": "とらがしら・とらかんむり",
+    "hiragana": "とらがしら",
+    "romaji": "toragashira",
+    "position": "top-left (tare)",
+    "example_kanji": [
+      "虎",
+      "虚",
+      "虐",
+      "虜",
+      "処"
+    ]
+  },
+  {
+    "number": 142,
+    "radical": "虫",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "insect, bug, worm",
+    "japanese_name": "むし・むしへん",
+    "hiragana": "むしへん",
+    "romaji": "mushihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "虫",
+      "蚊",
+      "蛇",
+      "蜜",
+      "融"
+    ]
+  },
+  {
+    "number": 143,
+    "radical": "血",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "blood",
+    "japanese_name": "ち",
+    "hiragana": "ち",
+    "romaji": "chi",
+    "position": "varies",
+    "example_kanji": [
+      "血",
+      "衆",
+      "恤"
+    ]
+  },
+  {
+    "number": 144,
+    "radical": "行",
+    "variants": [],
+    "strokes": 6,
+    "meaning": "walk, go, do",
+    "japanese_name": "ぎょうがまえ・ゆきがまえ",
+    "hiragana": "ぎょうがまえ",
+    "romaji": "gyougamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "行",
+      "術",
+      "街",
+      "衛",
+      "衝"
+    ]
+  },
+  {
+    "number": 145,
+    "radical": "衣",
+    "variants": [
+      "衤"
+    ],
+    "strokes": 6,
+    "meaning": "clothes, garment",
+    "japanese_name": "衣・ころもへん",
+    "hiragana": "ころも・ころもへん",
+    "romaji": "koromo / koromohen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "初",
+      "被",
+      "補",
+      "袋",
+      "製"
+    ]
+  },
+  {
+    "number": 146,
+    "radical": "襾",
+    "variants": [
+      "西",
+      "覀"
+    ],
+    "strokes": 6,
+    "meaning": "cover, west",
+    "japanese_name": "西・おおい",
+    "hiragana": "にし・おおい",
+    "romaji": "nishi / ooi",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "西",
+      "要",
+      "覆",
+      "覇"
+    ]
+  },
+  {
+    "number": 147,
+    "radical": "見",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "see, look",
+    "japanese_name": "見る",
+    "hiragana": "みる",
+    "romaji": "miru",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "見",
+      "規",
+      "視",
+      "親",
+      "観"
+    ]
+  },
+  {
+    "number": 148,
+    "radical": "角",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "horn, corner, angle",
+    "japanese_name": "角・つのへん",
+    "hiragana": "つの・つのへん",
+    "romaji": "tsuno / tsunohen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "角",
+      "解",
+      "触"
+    ]
+  },
+  {
+    "number": 149,
+    "radical": "言",
+    "variants": [
+      "訁"
+    ],
+    "strokes": 7,
+    "meaning": "speech, word, say",
+    "japanese_name": "言・ごんべん",
+    "hiragana": "ことば・ごんべん",
+    "romaji": "kotoba / gonben",
+    "position": "left (hen)",
+    "example_kanji": [
+      "言",
+      "計",
+      "話",
+      "語",
+      "読"
+    ]
+  },
+  {
+    "number": 150,
+    "radical": "谷",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "valley",
+    "japanese_name": "谷・たにへん",
+    "hiragana": "たに・たにへん",
+    "romaji": "tani / tanihen",
+    "position": "varies",
+    "example_kanji": [
+      "谷",
+      "豁",
+      "谿"
+    ]
+  },
+  {
+    "number": 151,
+    "radical": "豆",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "bean",
+    "japanese_name": "豆・まめへん",
+    "hiragana": "まめ・まめへん",
+    "romaji": "mame / mamehen",
+    "position": "varies",
+    "example_kanji": [
+      "豆",
+      "豊",
+      "頭",
+      "短"
+    ]
+  },
+  {
+    "number": 152,
+    "radical": "豕",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "pig, boar",
+    "japanese_name": "豕・いのこ",
+    "hiragana": "いのこ",
+    "romaji": "inoko",
+    "position": "varies",
+    "example_kanji": [
+      "豚",
+      "象",
+      "豪",
+      "豫"
+    ]
+  },
+  {
+    "number": 153,
+    "radical": "豸",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "badger, beast",
+    "japanese_name": "むじなへん",
+    "hiragana": "むじなへん",
+    "romaji": "mujinahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "豹",
+      "貌",
+      "狸",
+      "貂"
+    ]
+  },
+  {
+    "number": 154,
+    "radical": "貝",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "shell, money, wealth",
+    "japanese_name": "貝・かいへん",
+    "hiragana": "かい・かいへん",
+    "romaji": "kai / kaihen",
+    "position": "varies",
+    "example_kanji": [
+      "貝",
+      "買",
+      "財",
+      "貨",
+      "質"
+    ]
+  },
+  {
+    "number": 155,
+    "radical": "赤",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "red",
+    "japanese_name": "赤・あかへん",
+    "hiragana": "あか・あかへん",
+    "romaji": "aka / akahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "赤",
+      "赦",
+      "赫",
+      "赭"
+    ]
+  },
+  {
+    "number": 156,
+    "radical": "走",
+    "variants": [
+      "赱"
+    ],
+    "strokes": 7,
+    "meaning": "run",
+    "japanese_name": "そうにょう",
+    "hiragana": "そうにょう",
+    "romaji": "sounyou",
+    "position": "bottom-left (nyou)",
+    "example_kanji": [
+      "走",
+      "起",
+      "超",
+      "越",
+      "趣"
+    ]
+  },
+  {
+    "number": 157,
+    "radical": "足",
+    "variants": [
+      "⻊"
+    ],
+    "strokes": 7,
+    "meaning": "foot, leg",
+    "japanese_name": "足・あしへん",
+    "hiragana": "あし・あしへん",
+    "romaji": "ashi / ashihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "足",
+      "路",
+      "跳",
+      "距",
+      "跡"
+    ]
+  },
+  {
+    "number": 158,
+    "radical": "身",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "body, self",
+    "japanese_name": "身・みへん",
+    "hiragana": "み・みへん",
+    "romaji": "mi / mihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "身",
+      "射",
+      "躬",
+      "躯",
+      "躾"
+    ]
+  },
+  {
+    "number": 159,
+    "radical": "車",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "cart, vehicle, wheel",
+    "japanese_name": "車・くるまへん",
+    "hiragana": "くるま・くるまへん",
+    "romaji": "kuruma / kurumahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "車",
+      "転",
+      "軽",
+      "輪",
+      "輸"
+    ]
+  },
+  {
+    "number": 160,
+    "radical": "辛",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "bitter, spicy, painful",
+    "japanese_name": "辛い",
+    "hiragana": "からい",
+    "romaji": "karai",
+    "position": "varies",
+    "example_kanji": [
+      "辛",
+      "辞",
+      "辣",
+      "辦"
+    ]
+  },
+  {
+    "number": 161,
+    "radical": "辰",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "morning, fifth earthly branch (dragon)",
+    "japanese_name": "しんのたつ",
+    "hiragana": "しんのたつ",
+    "romaji": "shinnotatsu",
+    "position": "varies",
+    "example_kanji": [
+      "辰",
+      "辱",
+      "農"
+    ]
+  },
+  {
+    "number": 162,
+    "radical": "辵",
+    "variants": [
+      "辶",
+      "⻌",
+      "⻍"
+    ],
+    "strokes": 7,
+    "meaning": "walk, advance, road",
+    "japanese_name": "しんにょう",
+    "hiragana": "しんにょう",
+    "romaji": "shinnyou",
+    "position": "bottom-left (nyou)",
+    "example_kanji": [
+      "近",
+      "道",
+      "進",
+      "運",
+      "選"
+    ]
+  },
+  {
+    "number": 163,
+    "radical": "邑",
+    "variants": [
+      "阝"
+    ],
+    "strokes": 7,
+    "meaning": "town, village, city",
+    "japanese_name": "おおざと",
+    "hiragana": "おおざと",
+    "romaji": "oozato",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "部",
+      "都",
+      "郡",
+      "郷",
+      "郵"
+    ]
+  },
+  {
+    "number": 164,
+    "radical": "酉",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "wine, alcohol, tenth earthly branch (rooster)",
+    "japanese_name": "ひよみのとり・とりへん",
+    "hiragana": "ひよみのとり・とりへん",
+    "romaji": "hiyominotori / torihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "配",
+      "酒",
+      "酔",
+      "酸",
+      "医"
+    ]
+  },
+  {
+    "number": 165,
+    "radical": "釆",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "distinguish, separate",
+    "japanese_name": "のごめ・のごめへん",
+    "hiragana": "のごめ・のごめへん",
+    "romaji": "nogome / nogomehen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "採",
+      "釈",
+      "番"
+    ]
+  },
+  {
+    "number": 166,
+    "radical": "里",
+    "variants": [],
+    "strokes": 7,
+    "meaning": "village, league (unit of distance)",
+    "japanese_name": "里・さとへん",
+    "hiragana": "さと・さとへん",
+    "romaji": "sato / satohen",
+    "position": "varies",
+    "example_kanji": [
+      "里",
+      "重",
+      "野",
+      "量"
+    ]
+  },
+  {
+    "number": 167,
+    "radical": "金",
+    "variants": [
+      "釒"
+    ],
+    "strokes": 8,
+    "meaning": "metal, gold, money",
+    "japanese_name": "金・かねへん",
+    "hiragana": "かね・かねへん",
+    "romaji": "kane / kanehen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "金",
+      "鉄",
+      "銀",
+      "針",
+      "鏡"
+    ]
+  },
+  {
+    "number": 168,
+    "radical": "長",
+    "variants": [
+      "镸"
+    ],
+    "strokes": 8,
+    "meaning": "long, leader, chief",
+    "japanese_name": "長い",
+    "hiragana": "ながい",
+    "romaji": "nagai",
+    "position": "varies",
+    "example_kanji": [
+      "長",
+      "張",
+      "帳"
+    ]
+  },
+  {
+    "number": 169,
+    "radical": "門",
+    "variants": [],
+    "strokes": 8,
+    "meaning": "gate, door",
+    "japanese_name": "門・もんがまえ",
+    "hiragana": "もん・もんがまえ",
+    "romaji": "mon / mongamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "門",
+      "開",
+      "閉",
+      "間",
+      "関"
+    ]
+  },
+  {
+    "number": 170,
+    "radical": "阜",
+    "variants": [
+      "阝"
+    ],
+    "strokes": 8,
+    "meaning": "mound, hill, dam",
+    "japanese_name": "こざとへん",
+    "hiragana": "こざとへん",
+    "romaji": "kozatohen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "防",
+      "限",
+      "降",
+      "院",
+      "際"
+    ]
+  },
+  {
+    "number": 171,
+    "radical": "隶",
+    "variants": [],
+    "strokes": 8,
+    "meaning": "slave, capture, reach",
+    "japanese_name": "れいづくり",
+    "hiragana": "れいづくり",
+    "romaji": "reizukuri",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "隷",
+      "逮",
+      "康"
+    ]
+  },
+  {
+    "number": 172,
+    "radical": "隹",
+    "variants": [],
+    "strokes": 8,
+    "meaning": "short-tailed bird",
+    "japanese_name": "ふるとり",
+    "hiragana": "ふるとり",
+    "romaji": "furutori",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "集",
+      "雑",
+      "難",
+      "雄",
+      "離"
+    ]
+  },
+  {
+    "number": 173,
+    "radical": "雨",
+    "variants": [
+      "⻗"
+    ],
+    "strokes": 8,
+    "meaning": "rain",
+    "japanese_name": "雨・あめかんむり",
+    "hiragana": "あめ・あめかんむり",
+    "romaji": "ame / amekanmuri",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "雨",
+      "雪",
+      "雲",
+      "電",
+      "霧"
+    ]
+  },
+  {
+    "number": 174,
+    "radical": "青",
+    "variants": [
+      "靑"
+    ],
+    "strokes": 8,
+    "meaning": "blue, green",
+    "japanese_name": "青",
+    "hiragana": "あお",
+    "romaji": "ao",
+    "position": "varies",
+    "example_kanji": [
+      "青",
+      "静",
+      "靖",
+      "請"
+    ]
+  },
+  {
+    "number": 175,
+    "radical": "非",
+    "variants": [],
+    "strokes": 8,
+    "meaning": "wrong, not, negative",
+    "japanese_name": "非ず",
+    "hiragana": "あらず",
+    "romaji": "arazu",
+    "position": "varies",
+    "example_kanji": [
+      "非",
+      "靠",
+      "靡",
+      "悲"
+    ]
+  },
+  {
+    "number": 176,
+    "radical": "面",
+    "variants": [
+      "靣"
+    ],
+    "strokes": 9,
+    "meaning": "face, surface",
+    "japanese_name": "面",
+    "hiragana": "めん",
+    "romaji": "men",
+    "position": "varies",
+    "example_kanji": [
+      "面",
+      "靦",
+      "靨"
+    ]
+  },
+  {
+    "number": 177,
+    "radical": "革",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "leather, rawhide, reform",
+    "japanese_name": "革・かわへん",
+    "hiragana": "かわ・かわへん",
+    "romaji": "kawa / kawahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "革",
+      "靴",
+      "鞄",
+      "鞍",
+      "鞭"
+    ]
+  },
+  {
+    "number": 178,
+    "radical": "韋",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "tanned leather",
+    "japanese_name": "なめしがわ",
+    "hiragana": "なめしがわ",
+    "romaji": "nameshigawa",
+    "position": "varies",
+    "example_kanji": [
+      "韓",
+      "韋",
+      "韜"
+    ]
+  },
+  {
+    "number": 179,
+    "radical": "韭",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "leek, scallion",
+    "japanese_name": "にら",
+    "hiragana": "にら",
+    "romaji": "nira",
+    "position": "varies",
+    "example_kanji": [
+      "韭",
+      "韮",
+      "韲"
+    ]
+  },
+  {
+    "number": 180,
+    "radical": "音",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "sound, tone",
+    "japanese_name": "音・おとへん",
+    "hiragana": "おと・おとへん",
+    "romaji": "oto / otohen",
+    "position": "varies",
+    "example_kanji": [
+      "音",
+      "韻",
+      "響",
+      "章"
+    ]
+  },
+  {
+    "number": 181,
+    "radical": "頁",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "head, leaf, page",
+    "japanese_name": "おおがい",
+    "hiragana": "おおがい",
+    "romaji": "oogai",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "頭",
+      "顔",
+      "題",
+      "願",
+      "順"
+    ]
+  },
+  {
+    "number": 182,
+    "radical": "風",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "wind",
+    "japanese_name": "風",
+    "hiragana": "かぜ",
+    "romaji": "kaze",
+    "position": "varies",
+    "example_kanji": [
+      "風",
+      "嵐",
+      "颯",
+      "飄"
+    ]
+  },
+  {
+    "number": 183,
+    "radical": "飛",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "fly",
+    "japanese_name": "飛ぶ",
+    "hiragana": "とぶ",
+    "romaji": "tobu",
+    "position": "varies",
+    "example_kanji": [
+      "飛",
+      "飜"
+    ]
+  },
+  {
+    "number": 184,
+    "radical": "食",
+    "variants": [
+      "飠"
+    ],
+    "strokes": 9,
+    "meaning": "eat, food",
+    "japanese_name": "食・しょくへん",
+    "hiragana": "しょく・しょくへん",
+    "romaji": "shoku / shokuhen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "食",
+      "飲",
+      "飯",
+      "館",
+      "養"
+    ]
+  },
+  {
+    "number": 185,
+    "radical": "首",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "head, neck",
+    "japanese_name": "首",
+    "hiragana": "くび",
+    "romaji": "kubi",
+    "position": "varies",
+    "example_kanji": [
+      "首",
+      "馘",
+      "道"
+    ]
+  },
+  {
+    "number": 186,
+    "radical": "香",
+    "variants": [],
+    "strokes": 9,
+    "meaning": "fragrant, scent, incense",
+    "japanese_name": "香り",
+    "hiragana": "かおり",
+    "romaji": "kaori",
+    "position": "varies",
+    "example_kanji": [
+      "香",
+      "馨",
+      "馥"
+    ]
+  },
+  {
+    "number": 187,
+    "radical": "馬",
+    "variants": [],
+    "strokes": 10,
+    "meaning": "horse",
+    "japanese_name": "馬・うまへん",
+    "hiragana": "うま・うまへん",
+    "romaji": "uma / umahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "馬",
+      "駅",
+      "駐",
+      "験",
+      "驚"
+    ]
+  },
+  {
+    "number": 188,
+    "radical": "骨",
+    "variants": [],
+    "strokes": 10,
+    "meaning": "bone",
+    "japanese_name": "骨・ほねへん",
+    "hiragana": "ほね・ほねへん",
+    "romaji": "hone / honehen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "骨",
+      "骸",
+      "髄",
+      "体"
+    ]
+  },
+  {
+    "number": 189,
+    "radical": "高",
+    "variants": [
+      "髙"
+    ],
+    "strokes": 10,
+    "meaning": "tall, high",
+    "japanese_name": "高い",
+    "hiragana": "たかい",
+    "romaji": "takai",
+    "position": "varies",
+    "example_kanji": [
+      "高",
+      "敲",
+      "稿"
+    ]
+  },
+  {
+    "number": 190,
+    "radical": "髟",
+    "variants": [],
+    "strokes": 10,
+    "meaning": "hair, long hair",
+    "japanese_name": "かみがしら",
+    "hiragana": "かみがしら",
+    "romaji": "kamigashira",
+    "position": "top (kanmuri)",
+    "example_kanji": [
+      "髪",
+      "髭",
+      "髯",
+      "鬆"
+    ]
+  },
+  {
+    "number": 191,
+    "radical": "鬥",
+    "variants": [],
+    "strokes": 10,
+    "meaning": "fight, struggle",
+    "japanese_name": "とうがまえ",
+    "hiragana": "とうがまえ",
+    "romaji": "tougamae",
+    "position": "enclosure (kamae)",
+    "example_kanji": [
+      "闘",
+      "鬧",
+      "鬨"
+    ]
+  },
+  {
+    "number": 192,
+    "radical": "鬯",
+    "variants": [],
+    "strokes": 10,
+    "meaning": "sacrificial wine, aromatic herbs",
+    "japanese_name": "ちょう・においざけ",
+    "hiragana": "ちょう・においざけ",
+    "romaji": "chou / nioizake",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "鬯",
+      "鬱"
+    ]
+  },
+  {
+    "number": 193,
+    "radical": "鬲",
+    "variants": [],
+    "strokes": 10,
+    "meaning": "cauldron, tripod",
+    "japanese_name": "かなえ・れき",
+    "hiragana": "かなえ・れき",
+    "romaji": "kanae / reki",
+    "position": "varies",
+    "example_kanji": [
+      "鬲",
+      "鬻",
+      "融"
+    ]
+  },
+  {
+    "number": 194,
+    "radical": "鬼",
+    "variants": [],
+    "strokes": 10,
+    "meaning": "ghost, demon, spirit",
+    "japanese_name": "鬼・きにょう",
+    "hiragana": "おに・きにょう",
+    "romaji": "oni / kinyou",
+    "position": "bottom-left (nyou)",
+    "example_kanji": [
+      "鬼",
+      "魂",
+      "魅",
+      "魔",
+      "魁"
+    ]
+  },
+  {
+    "number": 195,
+    "radical": "魚",
+    "variants": [],
+    "strokes": 11,
+    "meaning": "fish",
+    "japanese_name": "魚・うおへん",
+    "hiragana": "うお・うおへん",
+    "romaji": "uo / uohen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "魚",
+      "鮮",
+      "鯨",
+      "鮭",
+      "鯛"
+    ]
+  },
+  {
+    "number": 196,
+    "radical": "鳥",
+    "variants": [],
+    "strokes": 11,
+    "meaning": "bird",
+    "japanese_name": "鳥・とりへん",
+    "hiragana": "とり・とりへん",
+    "romaji": "tori / torihen",
+    "position": "right (tsukuri)",
+    "example_kanji": [
+      "鳥",
+      "鳴",
+      "鶏",
+      "鶴",
+      "鴨"
+    ]
+  },
+  {
+    "number": 197,
+    "radical": "鹵",
+    "variants": [],
+    "strokes": 11,
+    "meaning": "salt, rock salt",
+    "japanese_name": "しお・ろ",
+    "hiragana": "しお・ろ",
+    "romaji": "shio / ro",
+    "position": "left (hen)",
+    "example_kanji": [
+      "鹵",
+      "鹹",
+      "鹼",
+      "塩"
+    ]
+  },
+  {
+    "number": 198,
+    "radical": "鹿",
+    "variants": [],
+    "strokes": 11,
+    "meaning": "deer",
+    "japanese_name": "鹿",
+    "hiragana": "しか",
+    "romaji": "shika",
+    "position": "varies",
+    "example_kanji": [
+      "鹿",
+      "麓",
+      "麗",
+      "麟",
+      "塵"
+    ]
+  },
+  {
+    "number": 199,
+    "radical": "麥",
+    "variants": [
+      "麦"
+    ],
+    "strokes": 11,
+    "meaning": "wheat, barley",
+    "japanese_name": "麦・ばくにょう",
+    "hiragana": "むぎ・ばくにょう",
+    "romaji": "mugi / bakunyou",
+    "position": "bottom-left (nyou)",
+    "example_kanji": [
+      "麦",
+      "麺",
+      "麹",
+      "麩"
+    ]
+  },
+  {
+    "number": 200,
+    "radical": "麻",
+    "variants": [],
+    "strokes": 11,
+    "meaning": "hemp, flax",
+    "japanese_name": "麻・あさかんむり",
+    "hiragana": "あさ・あさかんむり",
+    "romaji": "asa / asakanmuri",
+    "position": "top-left (tare)",
+    "example_kanji": [
+      "麻",
+      "磨",
+      "魔",
+      "麿"
+    ]
+  },
+  {
+    "number": 201,
+    "radical": "黃",
+    "variants": [
+      "黄"
+    ],
+    "strokes": 12,
+    "meaning": "yellow",
+    "japanese_name": "黄",
+    "hiragana": "き",
+    "romaji": "ki",
+    "position": "varies",
+    "example_kanji": [
+      "黄",
+      "黌",
+      "横"
+    ]
+  },
+  {
+    "number": 202,
+    "radical": "黍",
+    "variants": [],
+    "strokes": 12,
+    "meaning": "millet",
+    "japanese_name": "きび",
+    "hiragana": "きび",
+    "romaji": "kibi",
+    "position": "varies",
+    "example_kanji": [
+      "黍",
+      "黎",
+      "黏"
+    ]
+  },
+  {
+    "number": 203,
+    "radical": "黑",
+    "variants": [
+      "黒"
+    ],
+    "strokes": 12,
+    "meaning": "black",
+    "japanese_name": "黒・くろへん",
+    "hiragana": "くろ・くろへん",
+    "romaji": "kuro / kurohen",
+    "position": "varies",
+    "example_kanji": [
+      "黒",
+      "黙",
+      "点",
+      "墨",
+      "党"
+    ]
+  },
+  {
+    "number": 204,
+    "radical": "黹",
+    "variants": [],
+    "strokes": 12,
+    "meaning": "embroidery, needlework",
+    "japanese_name": "ふつ・ぬいとり",
+    "hiragana": "ふつ・ぬいとり",
+    "romaji": "futsu / nuitori",
+    "position": "left (hen)",
+    "example_kanji": [
+      "黹",
+      "黻",
+      "黼"
+    ]
+  },
+  {
+    "number": 205,
+    "radical": "黽",
+    "variants": [],
+    "strokes": 13,
+    "meaning": "frog, toad, amphibian",
+    "japanese_name": "べん・あおがえる",
+    "hiragana": "べん・あおがえる",
+    "romaji": "ben / aogaeru",
+    "position": "bottom (ashi)",
+    "example_kanji": [
+      "黽",
+      "黿",
+      "鼈"
+    ]
+  },
+  {
+    "number": 206,
+    "radical": "鼎",
+    "variants": [],
+    "strokes": 13,
+    "meaning": "tripod cauldron",
+    "japanese_name": "かなえ",
+    "hiragana": "かなえ",
+    "romaji": "kanae",
+    "position": "varies",
+    "example_kanji": [
+      "鼎",
+      "鼐",
+      "鼒"
+    ]
+  },
+  {
+    "number": 207,
+    "radical": "鼓",
+    "variants": [],
+    "strokes": 13,
+    "meaning": "drum",
+    "japanese_name": "つづみ",
+    "hiragana": "つづみ",
+    "romaji": "tsuzumi",
+    "position": "varies",
+    "example_kanji": [
+      "鼓",
+      "鼕",
+      "鼙"
+    ]
+  },
+  {
+    "number": 208,
+    "radical": "鼠",
+    "variants": [],
+    "strokes": 13,
+    "meaning": "rat, mouse",
+    "japanese_name": "ねずみ・ねずみへん",
+    "hiragana": "ねずみ・ねずみへん",
+    "romaji": "nezumi / nezumihen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "鼠",
+      "鼬",
+      "鼡"
+    ]
+  },
+  {
+    "number": 209,
+    "radical": "鼻",
+    "variants": [],
+    "strokes": 14,
+    "meaning": "nose",
+    "japanese_name": "鼻・はなへん",
+    "hiragana": "はな・はなへん",
+    "romaji": "hana / hanahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "鼻",
+      "鼾",
+      "鼼"
+    ]
+  },
+  {
+    "number": 210,
+    "radical": "齊",
+    "variants": [
+      "斉"
+    ],
+    "strokes": 14,
+    "meaning": "even, uniform, equal",
+    "japanese_name": "せい・さい",
+    "hiragana": "せい・さい",
+    "romaji": "sei / sai",
+    "position": "varies",
+    "example_kanji": [
+      "斉",
+      "斎",
+      "剤",
+      "済"
+    ]
+  },
+  {
+    "number": 211,
+    "radical": "齒",
+    "variants": [
+      "歯"
+    ],
+    "strokes": 15,
+    "meaning": "tooth, teeth",
+    "japanese_name": "歯・はへん",
+    "hiragana": "は・はへん",
+    "romaji": "ha / hahen",
+    "position": "left (hen)",
+    "example_kanji": [
+      "歯",
+      "齢",
+      "齟",
+      "齬"
+    ]
+  },
+  {
+    "number": 212,
+    "radical": "龍",
+    "variants": [
+      "竜"
+    ],
+    "strokes": 16,
+    "meaning": "dragon",
+    "japanese_name": "龍・りゅう",
+    "hiragana": "りゅう",
+    "romaji": "ryuu",
+    "position": "varies",
+    "example_kanji": [
+      "龍",
+      "竜",
+      "襲",
+      "寵"
+    ]
+  },
+  {
+    "number": 213,
+    "radical": "龜",
+    "variants": [
+      "亀"
+    ],
+    "strokes": 16,
+    "meaning": "turtle, tortoise",
+    "japanese_name": "亀・かめ",
+    "hiragana": "かめ",
+    "romaji": "kame",
+    "position": "varies",
+    "example_kanji": [
+      "亀",
+      "龜",
+      "縄"
+    ]
+  },
+  {
+    "number": 214,
+    "radical": "龠",
+    "variants": [],
+    "strokes": 17,
+    "meaning": "flute",
+    "japanese_name": "やく・ふえ",
+    "hiragana": "やく・ふえ",
+    "romaji": "yaku / fue",
+    "position": "varies",
+    "example_kanji": [
+      "龠",
+      "龤",
+      "龥"
+    ]
+  }
+]
