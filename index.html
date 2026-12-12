@@ -12,33 +12,65 @@
 <body>
 
 <div class="container">
-  <header>
-    <div class="top-bar">
-      <h1>Japanese Study Sensei</h1>
-      <select id="setSelect"></select>
-    </div>
-
-    <span class="progress-info" id="progressText">Word 0 of 0 (0%)</span>
-    <div class="progress-container">
-      <div id="progressBar"></div>
-    </div>
-
-    <div class="mode-grid">
-      <button class="mode-btn active" id="btn-K2M">Kanji → Read/Mean</button>
-      <button class="mode-btn" id="btn-S2MK">Sound → Kanji/Mean</button>
-      <button class="mode-btn" id="btn-M2SK">Meaning → Kanji/Read</button>
+  <header class="site-header">
+    <div class="brand-bar">
+      <a class="brand-home" href="#search" aria-label="Japanese Study Sensei home">
+        <span class="brand-emblem" aria-hidden="true">漢</span>
+        <span class="brand-copy">
+          <span class="brand-kicker">THE KANJI ATELIER</span>
+          <span class="brand-title">Japanese Study Sensei</span>
+        </span>
+      </a>
+      <p class="brand-note">A considered path to Japanese fluency.</p>
     </div>
   </header>
 
   <nav class="feature-nav" aria-label="Study tools">
-    <button class="feature-btn active" type="button" data-view="flashcardView">Flashcards</button>
-    <button class="feature-btn" type="button" data-view="pageStudyView">Page Study</button>
-    <button class="feature-btn" type="button" data-view="mcqView">MCQ</button>
-    <button class="feature-btn" type="button" data-view="searchView">Kanji Search</button>
+    <button class="feature-btn active" type="button" data-view="searchView" aria-current="page">Kanji Search</button>
+    <button class="feature-btn" type="button" data-view="flashcardView" aria-current="false">Flashcards</button>
+    <button class="feature-btn" type="button" data-view="pageStudyView" aria-current="false">Page Study</button>
+    <button class="feature-btn" type="button" data-view="mcqView" aria-current="false">MCQ</button>
   </nav>
 
   <main>
-    <section class="tool-view active" id="flashcardView">
+    <section class="tool-view active" id="searchView">
+      <div class="tool-heading">
+        <div>
+          <span class="search-eyebrow">KANJI STORY INDEX</span>
+          <h2>Kanji search</h2>
+          <p>Search vocabulary and the 2,042-kanji RTK stories by kanji, keyword, reading, or meaning.</p>
+        </div>
+      </div>
+      <form id="kanjiSearchForm" class="search-form">
+        <label class="sr-only" for="kanjiSearchInput">Search vocabulary</label>
+        <input id="kanjiSearchInput" type="search" placeholder="Search a kanji or word…" autocomplete="off">
+        <button type="submit" class="action-button primary-action">Search</button>
+      </form>
+      <p id="searchStatus" class="search-status" aria-live="polite"></p>
+      <div id="searchResults" class="search-results"></div>
+    </section>
+
+    <section class="tool-view" id="flashcardView">
+      <div class="tool-heading flashcard-heading">
+        <div>
+          <span class="search-eyebrow">DAILY PRACTICE</span>
+          <h2>Flashcards</h2>
+          <p>Build recall one card at a time.</p>
+        </div>
+        <div class="tool-actions">
+          <label for="setSelect">Study set</label>
+          <select id="setSelect"></select>
+        </div>
+      </div>
+      <span class="progress-info" id="progressText">Word 0 of 0 (0%)</span>
+      <div class="progress-container">
+        <div id="progressBar"></div>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-btn active" id="btn-K2M">Kanji → Read/Mean</button>
+        <button class="mode-btn" id="btn-S2MK">Sound → Kanji/Mean</button>
+        <button class="mode-btn" id="btn-M2SK">Meaning → Kanji/Read</button>
+      </div>
       <div class="flashcard">
         <div id="displayMain" class="main-text"></div>
         <div id="displaySub" class="sub-text hidden"></div>
@@ -53,16 +85,49 @@
         <button class="btn-nav" id="nextBtn">NEXT</button>
       </div>
 
+      <section class="confidence-panel" aria-labelledby="confidenceHeading">
+        <div class="confidence-heading">
+          <span class="search-eyebrow">RECALL CHECK</span>
+          <h3 id="confidenceHeading">How well did you remember?</h3>
+          <p>Shaky cards return once; hard cards return up to three times. Ratings stay saved on this device.</p>
+        </div>
+        <p id="confidenceStatus" class="confidence-status" aria-live="polite"></p>
+        <div class="confidence-actions">
+          <button type="button" class="confidence-button solid-rating" data-rating="solid">
+            <strong>Solid</strong><span>Remembered</span>
+          </button>
+          <button type="button" class="confidence-button shaky-rating" data-rating="shaky">
+            <strong>Shaky</strong><span>Needed a clue</span>
+          </button>
+          <button type="button" class="confidence-button hard-rating" data-rating="hard">
+            <strong>Hard</strong><span>Not remembered</span>
+          </button>
+        </div>
+        <button type="button" class="action-button confidence-list-trigger" id="revealConfidenceListBtn">Reveal review list</button>
+      </section>
+
       <div id="strokeSection" class="stroke-section"></div>
+      <dialog id="confidenceListDialog" class="confidence-list-dialog" aria-labelledby="confidenceListTitle">
+        <div class="page-study-story-header">
+          <div>
+            <span class="search-eyebrow">YOUR REVIEW COLLECTION</span>
+            <h2 id="confidenceListTitle">Confidence list</h2>
+          </div>
+          <button type="button" class="action-button page-study-story-close" id="closeConfidenceList">Close</button>
+        </div>
+        <div id="confidenceListContent" class="confidence-list-content"></div>
+      </dialog>
     </section>
 
     <section class="tool-view" id="pageStudyView">
       <div class="tool-heading">
         <div>
           <h2>Study the whole page</h2>
-          <p>Choose what to practise. Each answer has its own reveal button.</p>
+          <p>Reveal each answer or open the RTK stories for its kanji.</p>
         </div>
         <div class="tool-actions">
+          <label for="pageStudySetSelect">Study set</label>
+          <select id="pageStudySetSelect"></select>
           <label for="pageStudyDirection">Study direction</label>
           <select id="pageStudyDirection">
             <option value="K2R">Kanji → Hiragana</option>
@@ -74,6 +139,16 @@
         </div>
       </div>
       <div id="pageStudyGrid" class="page-study-grid"></div>
+      <dialog id="pageStudyStoryDialog" class="page-study-story-dialog" aria-labelledby="pageStudyStoryTitle">
+        <div class="page-study-story-header">
+          <div>
+            <span class="search-eyebrow">RTK KANJI STORIES</span>
+            <h2 id="pageStudyStoryTitle">Kanji stories</h2>
+          </div>
+          <button type="button" class="action-button page-study-story-close" id="closePageStudyStories">Close</button>
+        </div>
+        <div id="pageStudyStoryContent" class="page-study-story-content"></div>
+      </dialog>
     </section>
 
     <section class="tool-view" id="mcqView">
@@ -83,6 +158,8 @@
           <p>Questions and shuffled answer choices are generated from the selected page.</p>
         </div>
         <div class="tool-actions">
+          <label for="mcqSetSelect">Study set</label>
+          <select id="mcqSetSelect"></select>
           <label for="mcqDirection">Question type</label>
           <select id="mcqDirection">
             <option value="K2M">Kanji → Meaning</option>
@@ -102,21 +179,6 @@
       </form>
     </section>
 
-    <section class="tool-view" id="searchView">
-      <div class="tool-heading">
-        <div>
-          <h2>Kanji search</h2>
-          <p>Search the vocabulary pages by kanji, hiragana, romaji, or meaning.</p>
-        </div>
-      </div>
-      <form id="kanjiSearchForm" class="search-form">
-        <label class="sr-only" for="kanjiSearchInput">Search vocabulary</label>
-        <input id="kanjiSearchInput" type="search" placeholder="Search a kanji or word…" autocomplete="off">
-        <button type="submit" class="action-button primary-action">Search</button>
-      </form>
-      <p id="searchStatus" class="search-status" aria-live="polite"></p>
-      <div id="searchResults" class="search-results"></div>
-    </section>
   </main>
 </div>
 
