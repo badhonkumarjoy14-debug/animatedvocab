@@ -3885,7 +3885,7 @@ function getQuestionParts(card, direction) {
 
 function renderPageStudy() {
   const direction = document.getElementById("pageStudyDirection").value;
-  const pageStudyDeck = shuffleArray(allLessons[document.getElementById("setSelect").value] || []);
+  const pageStudyDeck = allLessons[document.getElementById("setSelect").value] || [];
   const grid = document.getElementById("pageStudyGrid");
   grid.replaceChildren();
 
@@ -4417,7 +4417,6 @@ document.querySelectorAll(".feature-btn").forEach(button => {
 });
 window.addEventListener("hashchange", syncViewFromRoute);
 document.getElementById("pageStudyDirection").addEventListener("change", renderPageStudy);
-document.getElementById("shufflePageBtn").addEventListener("click", renderPageStudy);
 document.getElementById("closePageStudyStories").addEventListener("click", () => {
   document.getElementById("pageStudyStoryDialog").close();
 });
