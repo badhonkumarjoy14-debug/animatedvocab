@@ -4445,4 +4445,7 @@ document.getElementById("kanjiSearchForm").addEventListener("submit", event => {
   event.preventDefault();
   renderSearchResults(document.getElementById("kanjiSearchInput").value);
 });
-init().catch(error => console.error("Could not initialize Japanese Study Sensei:", error));
+
+init().catch(error => {
+  console.error("Could not initialize Japanese Study Sensei:", error);
+});

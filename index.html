@@ -10,6 +10,37 @@
 </head>
 
 <body>
+<script>
+  (function () {
+    const key = "japaneseStudySensei:startupLoaderShown:v1";
+    let shouldShow = true;
+    try {
+      shouldShow = sessionStorage.getItem(key) !== "1";
+      if (shouldShow) sessionStorage.setItem(key, "1");
+    } catch (_error) {}
+
+    window.addEventListener("DOMContentLoaded", function () {
+      const loader = document.getElementById("startupLoader");
+      if (!loader) return;
+      if (!shouldShow) {
+        loader.hidden = true;
+        return;
+      }
+      window.setTimeout(function () {
+        loader.classList.add("is-leaving");
+        window.setTimeout(function () { loader.hidden = true; }, 650);
+      }, 900);
+    });
+  }());
+</script>
+<div id="startupLoader" class="startup-loader" role="status" aria-label="Loading Japanese Study Sensei" aria-live="polite">
+  <div class="startup-loader-core" aria-hidden="true">
+    <span class="startup-ring startup-ring-one"></span>
+    <span class="startup-ring startup-ring-two"></span>
+    <span class="startup-glyph">漢</span>
+  </div>
+  <p>INITIALIZING</p>
+</div>
 
 <div class="container">
   <header class="site-header">
@@ -106,40 +137,41 @@
         <button class="mode-btn" id="btn-S2MK">Sound → Kanji/Mean</button>
         <button class="mode-btn" id="btn-M2SK">Meaning → Kanji/Read</button>
       </div>
-      <div class="flashcard">
-        <div id="displayMain" class="main-text"></div>
-        <div id="displaySub" class="sub-text hidden"></div>
-        <div id="displayMeaning" class="meaning-text hidden"></div>
-        <div id="displayRomaji" class="romaji-text hidden"></div>
-      </div>
+      <div class="flashcard-study-layout">
+        <div class="flashcard-column">
+          <div class="flashcard">
+            <div id="displayMain" class="main-text"></div>
+            <div id="displaySub" class="sub-text hidden"></div>
+            <div id="displayMeaning" class="meaning-text hidden"></div>
+            <div id="displayRomaji" class="romaji-text hidden"></div>
+          </div>
 
-      <div class="controls-grid">
-        <button class="btn-reveal" id="revealBtn">REVEAL ANSWER</button>
-        <button class="btn-stroke" id="strokesBtn">PRACTICE STROKE ORDER</button>
-        <button class="btn-nav" id="previousBtn">PREVIOUS</button>
-        <button class="btn-nav" id="nextBtn">NEXT</button>
-      </div>
+          <div class="controls-grid">
+            <button class="btn-reveal" id="revealBtn">REVEAL ANSWER</button>
+            <button class="btn-stroke" id="strokesBtn">PRACTICE STROKE ORDER</button>
+            <button class="btn-nav" id="previousBtn">PREVIOUS</button>
+            <button class="btn-nav" id="nextBtn">NEXT</button>
+          </div>
+        </div>
 
-      <section class="confidence-panel" aria-labelledby="confidenceHeading">
-        <div class="confidence-heading">
-          <span class="search-eyebrow">RECALL CHECK</span>
-          <h3 id="confidenceHeading">How well did you remember?</h3>
-          <p>Shaky cards return once; hard cards return up to three times. Ratings stay saved on this device.</p>
-        </div>
-        <p id="confidenceStatus" class="confidence-status" aria-live="polite"></p>
-        <div class="confidence-actions">
-          <button type="button" class="confidence-button solid-rating" data-rating="solid">
-            <strong>Solid</strong><span>Remembered</span>
-          </button>
-          <button type="button" class="confidence-button shaky-rating" data-rating="shaky">
-            <strong>Shaky</strong><span>Needed a clue</span>
-          </button>
-          <button type="button" class="confidence-button hard-rating" data-rating="hard">
-            <strong>Hard</strong><span>Not remembered</span>
-          </button>
-        </div>
-        <button type="button" class="action-button confidence-list-trigger" id="revealConfidenceListBtn">Reveal review list</button>
-      </section>
+        <aside class="confidence-panel" aria-label="Recall check buttons">
+          <p id="confidenceStatus" class="confidence-status" aria-live="polite"></p>
+          <div class="confidence-actions">
+            <button type="button" class="confidence-button solid-rating" data-rating="solid">
+              <strong>Solid</strong>
+            </button>
+            <button type="button" class="confidence-button shaky-rating" data-rating="shaky">
+              <strong>Shaky</strong>
+            </button>
+            <button type="button" class="confidence-button hard-rating" data-rating="hard">
+              <strong>Hard</strong>
+            </button>
+            <button type="button" class="confidence-button confidence-list-trigger" id="revealConfidenceListBtn">
+              <strong>Review list</strong>
+            </button>
+          </div>
+        </aside>
+      </div>
 
       <div id="strokeSection" class="stroke-section"></div>
       <dialog id="confidenceListDialog" class="confidence-list-dialog" aria-labelledby="confidenceListTitle">
