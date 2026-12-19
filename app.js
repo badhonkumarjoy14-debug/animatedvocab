@@ -3960,6 +3960,16 @@ function renderPageStudy() {
   });
 }
 
+function showAllPageStudyAnswers() {
+  document.querySelectorAll("#pageStudyGrid .study-card").forEach(article => {
+    const answerPanel = article.querySelector(".study-answer-panel");
+    const revealButton = article.querySelector(".study-card-actions .action-button");
+    answerPanel.classList.remove("is-hidden");
+    revealButton.textContent = "Hide answer";
+    revealButton.setAttribute("aria-expanded", "true");
+  });
+}
+
 function generateQuiz() {
   const deck = allLessons[document.getElementById("setSelect").value] || [];
   const direction = document.getElementById("mcqDirection").value;
@@ -4417,6 +4427,7 @@ document.querySelectorAll(".feature-btn").forEach(button => {
 });
 window.addEventListener("hashchange", syncViewFromRoute);
 document.getElementById("pageStudyDirection").addEventListener("change", renderPageStudy);
+document.getElementById("showAllPageStudyAnswersBtn").addEventListener("click", showAllPageStudyAnswers);
 document.getElementById("closePageStudyStories").addEventListener("click", () => {
   document.getElementById("pageStudyStoryDialog").close();
 });
